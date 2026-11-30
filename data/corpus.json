@@ -513616,12 +513616,12 @@
     "date": "20260218"
    }
   ],
-  "last_ingest": "2026-11-29",
-  "captions_enabled": false,
+  "last_ingest": "2026-11-30",
+  "captions_enabled": true,
   "rate_limited": false,
   "listed_this_run": 15
  },
- "youtube_last_run": "2026-11-30T01:44:53Z",
+ "youtube_last_run": "2026-11-30T14:04:10Z",
  "external_last_run": "2026-11-30T01:40:11Z",
  "agencies_last_run": "2026-11-25T20:26:45Z"
 }
