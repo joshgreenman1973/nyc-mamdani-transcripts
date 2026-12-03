@@ -106,6 +106,12 @@
   ];
 
   let CORPUS = null;
+  // Links to the mayor's daily calendar (the pages City & State obtained by FOIL request,
+  // March to June 2026), published from the experiments repo on the same site.
+  // The match file lists, for each archive item tied to a calendar entry, that entry's
+  // start time and title; it was checked by hand.
+  const CAL_PAGE = "/experiments/mamdani-schedules/";
+  let CAL = null; // {from, to, items: {url: [{s, t}]}}
   let THEMES = null; // data/topics.json: {taxonomy, months, monthly, totals, itemTopics, digest}
   let SCHED = null; // data/schedule.json: {source, caveat, stats, days}
   let TOPIC_FILTER = null; // active theme id restricting the result set, or null
@@ -185,11 +191,17 @@
                 SCHED = s;
                 renderSchedule();
               }
-              restoreFromURL();
-              applyMode();
-              applyView();
-              if (MODE === "semantic") ensureSemantic();
-              runSearch();
+              return fetch(CAL_PAGE + "data/transcript-matches.json")
+                .then((r) => (r.ok ? r.json() : null))
+                .catch(() => null)
+                .then((c) => {
+                  if (c && c.items) CAL = c;
+                  restoreFromURL();
+                  applyMode();
+                  applyView();
+                  if (MODE === "semantic") ensureSemantic();
+                  runSearch();
+                });
             });
         });
     })
@@ -1620,10 +1632,35 @@
       }
     }
 
+    const cal = calendarLink(item);
+    if (cal) actions.append(cal);
+
     rowEl.append(meta, title, snip, actions);
     rowEl.addEventListener("click", () => toggleExpand(li, item, re, toggle, mayorOnly));
     li.appendChild(rowEl);
     return li;
+  }
+
+  // Link from an archive item to the mayor's calendar for that day: to the matching
+  // entry's time when the item records a calendar event, else to the day itself.
+  function calClock(m) {
+    const h = Math.floor(m / 60) % 24, mm = m % 60;
+    if (h === 12 && mm === 0) return "noon";
+    return ((h % 12) || 12) + (mm ? ":" + String(mm).padStart(2, "0") : "") + (h < 12 ? " a.m." : " p.m.");
+  }
+  function calendarLink(item) {
+    if (!CAL || !item.iso_date || item.iso_date < CAL.from || item.iso_date > CAL.to) return null;
+    const hit = CAL.items[item.url];
+    const a = document.createElement("a");
+    a.href = CAL_PAGE + "#" + item.iso_date;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = hit
+      ? `On the mayor's calendar at ${calClock(hit[0].s)} ↗`
+      : "The mayor's calendar that day ↗";
+    if (hit) a.title = "Calendar entry: " + hit.map((h) => h.t).join("; ");
+    a.addEventListener("click", (e) => e.stopPropagation());
+    return a;
   }
 
   // Render one paragraph-block of body text. A block whose lines are mostly
