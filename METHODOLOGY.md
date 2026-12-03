@@ -563,13 +563,21 @@ one spread over several sentences or stated in an exchange with a reporter.
 not judge whether any promise was kept.** Spanish-language remarks are quoted
 in Spanish with an English summary.
 
+## Dates
+
+Items are dated by when the mayor's office or YouTube posted them, which is usually the day of the event. Some transcripts are posted a day or more later. Where the item's own text or the mayor's daily calendar (the pages City & State obtained for March to June 2026, published as [a searchable calendar](https://joshgreenman1973.github.io/experiments/mamdani-schedules/)) shows the event happened earlier, the item is dated by the event and shows the posted date beside it. Eight items have been corrected this way; each is listed in [`date_corrections.json`](date_corrections.json) with its evidence, and the scraper applies them on every refresh. Interviews taped one day and aired the next keep the air date.
+
+Items from March to June 2026 also link to the calendar for their day, and to the matching calendar entry when one was found; those matches were checked by hand.
+
 ## Data fields stored per item
 
 | Field         | Description                                              |
 |---------------|----------------------------------------------------------|
 | `title`       | Full headline as published                               |
 | `date`        | Publication date as written by the mayor's office        |
-| `iso_date`    | ISO format (YYYY-MM-DD) of the publication date          |
+| `iso_date`    | ISO format (YYYY-MM-DD) of the publication date, or of the event when it is corrected (see Dates) |
+| `posted_iso_date` | Publication date, only on items whose date was corrected |
+| `date_note`   | Evidence for a corrected date                            |
 | `type`        | Classification (see above)                               |
 | `source`      | Where it came from: `nyc.gov`, `youtube`, `npr`, `wnyc`, `cspan` |
 | `reliability` | `official`, `verified` (published), or `auto` (auto-caption) |

@@ -1518,6 +1518,13 @@
     badge.textContent = TYPE_LABEL[item.type] || item.type;
     const date = document.createElement("span");
     date.textContent = item.date || item.iso_date;
+    // Dated by the event, not the posting; date_corrections.json has the evidence.
+    if (item.posted_iso_date) {
+      const posted = new Date(item.posted_iso_date + "T12:00:00")
+        .toLocaleDateString("en-US", { month: "long", day: "numeric" });
+      date.textContent += ` (posted ${posted})`;
+      date.title = item.date_note || "";
+    }
     const wc = document.createElement("span");
     wc.textContent = `${item.word_count.toLocaleString()} words`;
     meta.append(badge, date, wc);

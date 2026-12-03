@@ -1,0 +1,53 @@
+{
+ "_about": "Items whose posted date is not the date of the event they record. nyc.gov and YouTube date items by when they were posted, which is sometimes a day or more after the event. scrape.py sets each item's date to the event date and keeps the posted date in posted_iso_date. Each correction cites its evidence: the item's own text, the mayor's daily calendar for March to June 2026 (https://joshgreenman1973.github.io/experiments/mamdani-schedules/), or both. Add a correction only with evidence like this.",
+ "corrections": {
+  "/mayors-office/news/2026/03/transcript--mayor-mamdani-delivers-remarks-at-city-winery-passov.html": {
+   "title": "Transcript: Mayor Mamdani Delivers Remarks at City Winery Passover Seder",
+   "posted": "2026-03-31",
+   "iso_date": "2026-03-30",
+   "evidence": "The mayor's calendar shows the City Winery Seder on the evening of March 30."
+  },
+  "/youtube/W_GUSTMfJkw": {
+   "title": "Live: We Got Back $1.8 Million For Workers + Q&A",
+   "posted": "2026-03-25",
+   "iso_date": "2026-03-24",
+   "evidence": "The mayor's calendar shows the DCWP livestream at 1 p.m. on March 24; the official transcript of the same event is dated March 24."
+  },
+  "/mayors-office/news/2026/05/transcript--mayor-mamdani-appears-on-telemundo.html": {
+   "title": "Transcript: Mayor Mamdani Appears on Telemundo",
+   "posted": "2026-05-22",
+   "iso_date": "2026-05-21",
+   "evidence": "The interviewer says it is Thursday and that the World Cup ticket announcement was made 'today' in Little Senegal, Harlem; that press conference was Thursday, May 21."
+  },
+  "/mayors-office/news/2026/05/transcript--mayor-mamdani-appears-on-wbls0.html": {
+   "title": "Transcript: Mayor Mamdani Appears on WBLS",
+   "posted": "2026-05-22",
+   "iso_date": "2026-05-21",
+   "evidence": "The mayor's calendar shows the WBLS flooding-response radio hit at 1:40 p.m. on May 21, and the host refers to the storm 'yesterday.'"
+  },
+  "/mayors-office/news/2026/05/transcript--mayor-mamdani-appears-on-cnn-s-the-source-with-kaitl.html": {
+   "title": "Transcript: Mayor Mamdani Appears on CNN's The Source with Kaitlan Collins",
+   "posted": "2026-05-27",
+   "iso_date": "2026-05-26",
+   "evidence": "The mayor calls the Block by Block housing plan 'the announcement we made today'; the plan was released May 26."
+  },
+  "/mayors-office/news/2026/05/transcript--mayor-mamdani-delivers-remarks-at-more-perfect-unive.html": {
+   "title": "Transcript: Mayor Mamdani Delivers Remarks at More Perfect University’s Housing Rally",
+   "posted": "2026-05-29",
+   "iso_date": "2026-05-28",
+   "evidence": "The mayor's calendar shows the More Perfect University event at Hostos Community College on the evening of May 28, and the mayor refers to announcing Block by Block 'on Tuesday' (May 26)."
+  },
+  "/mayors-office/news/2026/06/transcript--mayor-mamdani-appears-on-hot-97-mornings-with-mero--.html": {
+   "title": "Transcript: Mayor Mamdani Appears on Hot 97 Mornings With Mero (97.1 FM)",
+   "posted": "2026-06-03",
+   "iso_date": "2026-06-01",
+   "evidence": "The mayor says he signed the Knicks executive order 'today'; the mayor's calendar shows that signing on June 1."
+  },
+  "/mayors-office/news/2026/06/transcript--mayor-mamdani-attends-tonita-fest-2026.html": {
+   "title": "Transcript: Mayor Mamdani Attends Toñita Fest 2026",
+   "posted": "2026-06-29",
+   "iso_date": "2026-06-28",
+   "evidence": "The mayor's calendar shows Toñita Fest at 4 p.m. on June 28."
+  }
+ }
+}

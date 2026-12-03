@@ -11,6 +11,7 @@ Output: data/corpus.json
 
 from __future__ import annotations
 
+import datetime
 import html
 import json
 import os
@@ -383,6 +384,34 @@ def enrich(item: dict) -> dict:
     return item
 
 
+DATE_CORRECTIONS = Path(__file__).parent / "date_corrections.json"
+
+
+def apply_date_corrections(items: list[dict]) -> int:
+    """Date items by the event they record, not the day they were posted.
+
+    nyc.gov and YouTube sometimes post a transcript a day or more after the
+    event. date_corrections.json lists those found so far, each with its
+    evidence. The posted date is kept in posted_iso_date. Runs on every scrape,
+    so a correction survives each rebuild of the corpus.
+    """
+    if not DATE_CORRECTIONS.exists():
+        return 0
+    fixes = json.loads(DATE_CORRECTIONS.read_text()).get("corrections", {})
+    n = 0
+    for it in items:
+        fx = fixes.get(it.get("link"))
+        if not fx:
+            continue
+        y, m, d = (int(x) for x in fx["iso_date"].split("-"))
+        it["posted_iso_date"] = fx["posted"]
+        it["iso_date"] = fx["iso_date"]
+        it["date"] = datetime.date(y, m, d).strftime("%B %d, %Y")
+        it["date_note"] = fx["evidence"]
+        n += 1
+    return n
+
+
 def load_existing() -> dict[str, dict]:
     if not CORPUS.exists():
         return {}
@@ -460,6 +489,8 @@ def main() -> int:
                     it.setdefault("source", "nyc.gov")
                     it.setdefault("reliability", "official")
             out.append(it)
+
+    print(f"Applied {apply_date_corrections(out)} date corrections.")
 
     # Sort newest first.
     out.sort(key=lambda x: x.get("iso_date", ""), reverse=True)
