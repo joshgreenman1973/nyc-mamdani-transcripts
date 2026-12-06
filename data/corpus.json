@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T01:18:04Z",
+ "generated_at": "2026-12-06T19:00:51Z",
  "from_date": "2026-01-01",
  "source": "https://www.nyc.gov/mayors-office/news/",
  "total": 1732,
@@ -10643,7 +10643,7 @@
    "has_mayor_quotes": false,
    "youtube_url": "https://www.youtube.com/watch?v=tKYb9XTqkWk",
    "youtube_video_id": "tKYb9XTqkWk",
-   "youtube_duration": 1305
+   "youtube_duration": 0
   },
   {
    "link": "/site/dsny/news/26-048/every-last-leftover-",
@@ -29013,7 +29013,7 @@
    "has_mayor_quotes": false,
    "youtube_url": "https://www.youtube.com/watch?v=VHZy0ob2-TA",
    "youtube_video_id": "VHZy0ob2-TA",
-   "youtube_duration": 1180
+   "youtube_duration": 0
   },
   {
    "link": "/site/dsny/news/26-046/no-trash-composting-recycling-collection-thanksgiving-day-thursday-november-26-2026",
@@ -29692,7 +29692,7 @@
    "has_mayor_quotes": false,
    "youtube_url": "https://www.youtube.com/watch?v=5eZrg-FCYQg",
    "youtube_video_id": "5eZrg-FCYQg",
-   "youtube_duration": 1676
+   "youtube_duration": 0
   },
   {
    "link": "/youtube/pvWPODwmU7g",
@@ -31939,7 +31939,7 @@
    "has_mayor_quotes": false,
    "youtube_url": "https://www.youtube.com/watch?v=touohB4ScR0",
    "youtube_video_id": "touohB4ScR0",
-   "youtube_duration": 1245
+   "youtube_duration": 0
   },
   {
    "link": "/mayors-office/news/2026/11/transcript--mayor-mamdani-joins-governor-hochul-to-make-housing-.html",
@@ -520318,10 +520318,7 @@
    "mayor_quotes": [],
    "has_mayor_quotes": false,
    "word_count": 10371,
-   "mayor_word_count": 5169,
-   "youtube_url": "https://www.youtube.com/watch?v=iazY_UDQdck",
-   "youtube_video_id": "iazY_UDQdck",
-   "youtube_duration": 6075
+   "mayor_word_count": 5169
   },
   {
    "link": "/youtube/CZc8ONfUuMg",
@@ -523613,7 +523610,7 @@
  "youtube_coverage": {
   "channel_videos": 326,
   "covered": 315,
-  "listing_degraded": false,
+  "listing_degraded": true,
   "unaccounted": [
    {
     "id": "m6mYJBaDQLw",
@@ -523672,10 +523669,11 @@
    }
   ],
   "last_ingest": "2026-12-06",
-  "captions_enabled": true,
-  "rate_limited": false
+  "captions_enabled": false,
+  "rate_limited": false,
+  "listed_this_run": 15
  },
- "youtube_last_run": "2026-12-06T13:18:19Z",
- "external_last_run": "2026-12-06T01:18:36Z",
+ "youtube_last_run": "2026-12-06T19:06:14Z",
+ "external_last_run": "2026-12-06T19:01:22Z",
  "agencies_last_run": "2026-12-05T02:12:36Z"
 }
