@@ -1,15 +1,15 @@
 {
- "generated_at": "2026-12-06T19:00:51Z",
+ "generated_at": "2026-12-07T01:30:29Z",
  "from_date": "2026-01-01",
  "source": "https://www.nyc.gov/mayors-office/news/",
- "total": 1732,
+ "total": 1733,
  "type_counts": {
   "agency_release": 451,
+  "statement": 21,
   "other": 535,
   "press_conference": 180,
   "video": 200,
   "executive_order": 175,
-  "statement": 20,
   "ceremony": 36,
   "media_appearance": 86,
   "speech": 42,
@@ -18,7 +18,7 @@
  },
  "source_counts": {
   "doh": 65,
-  "nyc.gov": 1072,
+  "nyc.gov": 1073,
   "dcas": 36,
   "nypd": 18,
   "youtube": 200,
@@ -65,6 +65,23 @@
    "mayor_quotes": [],
    "mayor_text": "",
    "mayor_word_count": 0,
+   "has_mayor_quotes": false
+  },
+  {
+   "link": "/mayors-office/news/2026/12/statement-from-mayor-mamdani-on-senator-chuck-schumer.html",
+   "url": "https://www.nyc.gov/mayors-office/news/2026/12/statement-from-mayor-mamdani-on-senator-chuck-schumer.html",
+   "title": "Statement From Mayor Mamdani on Senator Chuck Schumer",
+   "date": "December 06, 2026",
+   "iso_date": "2026-12-06",
+   "type": "statement",
+   "text": "NEW YORK – Today, Mayor Zohran Kwame Mamdani released the following statement after news that Senator Chuck Schumer would be retiring at the end of his term. \n\r\n“I first worked with Senator Chuck Schumer when I was a member of the Assembly and saw his commitment to working-class taxi drivers. His father-in-law, who drove a cab, inspired him to take up that cause, and we worked together to deliver hundreds of millions of dollars of debt relief for thousands of taxi drivers.\n\r\n“Long before then and in the years since, Chuck has devoted himself to public service and to representing New Yorkers in Washington.\n\r\n“He shows up where New Yorkers are — at community board meetings, high school graduations and neighborhood street fairs. That’s the New York way.\n\r\n“I thank him for his years of service to our state and our city and look forward to working with him over the next two years to carve out an unprecedented period of delivery for working class New Yorkers.”\n\r\n###",
+   "word_count": 168,
+   "source": "nyc.gov",
+   "reliability": "official",
+   "speakers": [],
+   "mayor_quotes": [],
+   "mayor_text": "NEW YORK – Today, Mayor Zohran Kwame Mamdani released the following statement after news that Senator Chuck Schumer would be retiring at the end of his term. \n\r\n“I first worked with Senator Chuck Schumer when I was a member of the Assembly and saw his commitment to working-class taxi drivers. His father-in-law, who drove a cab, inspired him to take up that cause, and we worked together to deliver hundreds of millions of dollars of debt relief for thousands of taxi drivers.\n\r\n“Long before then and in the years since, Chuck has devoted himself to public service and to representing New Yorkers in Washington.\n\r\n“He shows up where New Yorkers are — at community board meetings, high school graduations and neighborhood street fairs. That’s the New York way.\n\r\n“I thank him for his years of service to our state and our city and look forward to working with him over the next two years to carve out an unprecedented period of delivery for working class New Yorkers.”\n\r\n###",
+   "mayor_word_count": 168,
    "has_mayor_quotes": false
   },
   {
@@ -523673,7 +523690,7 @@
   "rate_limited": false,
   "listed_this_run": 15
  },
- "youtube_last_run": "2026-12-06T19:06:14Z",
- "external_last_run": "2026-12-06T19:01:22Z",
+ "youtube_last_run": "2026-12-07T01:35:46Z",
+ "external_last_run": "2026-12-07T01:31:01Z",
  "agencies_last_run": "2026-12-05T02:12:36Z"
 }
