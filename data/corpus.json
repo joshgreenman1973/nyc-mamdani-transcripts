@@ -523685,12 +523685,12 @@
     "date": "20260218"
    }
   ],
-  "last_ingest": "2026-12-06",
-  "captions_enabled": false,
+  "last_ingest": "2026-12-07",
+  "captions_enabled": true,
   "rate_limited": false,
   "listed_this_run": 15
  },
- "youtube_last_run": "2026-12-07T01:35:46Z",
+ "youtube_last_run": "2026-12-07T13:17:32Z",
  "external_last_run": "2026-12-07T01:31:01Z",
  "agencies_last_run": "2026-12-05T02:12:36Z"
 }
