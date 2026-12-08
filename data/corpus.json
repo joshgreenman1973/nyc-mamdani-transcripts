@@ -2,14 +2,14 @@
  "generated_at": "2026-12-08T06:34:29Z",
  "from_date": "2026-01-01",
  "source": "https://www.nyc.gov/mayors-office/news/",
- "total": 1739,
+ "total": 1740,
  "type_counts": {
   "agency_release": 453,
+  "video": 201,
   "other": 536,
   "statement": 22,
   "executive_order": 177,
   "press_conference": 180,
-  "video": 200,
   "ceremony": 36,
   "media_appearance": 86,
   "speech": 42,
@@ -66,6 +66,141 @@
    "mayor_text": "",
    "mayor_word_count": 0,
    "has_mayor_quotes": false
+  },
+  {
+   "link": "/youtube/YooShMbiIsk",
+   "url": "https://www.youtube.com/watch?v=YooShMbiIsk",
+   "youtube_url": "https://www.youtube.com/watch?v=YooShMbiIsk",
+   "youtube_video_id": "YooShMbiIsk",
+   "youtube_duration": 68,
+   "title": "We need to tax the rich to cut our costs",
+   "date": "December 08, 2026",
+   "iso_date": "2026-12-08",
+   "type": "video",
+   "source": "youtube",
+   "reliability": "auto",
+   "text": "We've gotten a lot done in our first year. But we've got a lot left to do. >> Get back to the billionaires and and the tax question. >> And here's how we're going to do it. By taxing the rich. >> My god. >> We're calling on Albany to raise taxes on millionaires and the most profitable corporations in our city. These taxes would affect less than 1% of New Yorkers, but together they would raise billions of dollars. This will fund things like free childcare for every two-year-old in our city, fast and free buses, higher wages for the city workers who keep New York running, housing you can actually afford. Excellent public services make our entire city's economy stronger. Yes, even for the 1% being taxed. Voters put their trust in us to deliver on a bold promise to cut costs and make New York City affordable for everyone. This is how we do it. [music]",
+   "word_count": 159,
+   "speakers": [],
+   "mayor_quotes": [],
+   "mayor_text": "We've gotten a lot done in our first year. But we've got a lot left to do. >> Get back to the billionaires and and the tax question. >> And here's how we're going to do it. By taxing the rich. >> My god. >> We're calling on Albany to raise taxes on millionaires and the most profitable corporations in our city. These taxes would affect less than 1% of New Yorkers, but together they would raise billions of dollars. This will fund things like free childcare for every two-year-old in our city, fast and free buses, higher wages for the city workers who keep New York running, housing you can actually afford. Excellent public services make our entire city's economy stronger. Yes, even for the 1% being taxed. Voters put their trust in us to deliver on a bold promise to cut costs and make New York City affordable for everyone. This is how we do it. [music]",
+   "mayor_word_count": 159,
+   "has_mayor_quotes": false,
+   "caption_source": "auto",
+   "video_segments": [
+    {
+     "t": 0.3,
+     "text": "We've gotten a lot done in our first"
+    },
+    {
+     "t": 1.6,
+     "text": "year."
+    },
+    {
+     "t": 5.8,
+     "text": "But we've got a lot left to do."
+    },
+    {
+     "t": 9.0,
+     "text": ">> Get back to the billionaires and and the"
+    },
+    {
+     "t": 11.2,
+     "text": "tax question."
+    },
+    {
+     "t": 13.0,
+     "text": ">> And here's how we're going to do it."
+    },
+    {
+     "t": 20.6,
+     "text": "By taxing the rich."
+    },
+    {
+     "t": 23.8,
+     "text": ">> My god."
+    },
+    {
+     "t": 28.1,
+     "text": ">> We're calling on Albany to raise taxes"
+    },
+    {
+     "t": 29.9,
+     "text": "on millionaires and the most profitable"
+    },
+    {
+     "t": 31.8,
+     "text": "corporations in our city. These taxes"
+    },
+    {
+     "t": 33.8,
+     "text": "would affect less than 1% of New"
+    },
+    {
+     "t": 35.1,
+     "text": "Yorkers, but together they would raise"
+    },
+    {
+     "t": 37.1,
+     "text": "billions of dollars."
+    },
+    {
+     "t": 38.7,
+     "text": "This will fund things like free"
+    },
+    {
+     "t": 40.2,
+     "text": "childcare for every two-year-old in our"
+    },
+    {
+     "t": 42.0,
+     "text": "city, fast and free buses, higher wages"
+    },
+    {
+     "t": 44.9,
+     "text": "for the city workers who keep New York"
+    },
+    {
+     "t": 46.3,
+     "text": "running, housing you can actually"
+    },
+    {
+     "t": 48.0,
+     "text": "afford."
+    },
+    {
+     "t": 49.4,
+     "text": "Excellent public services make our"
+    },
+    {
+     "t": 51.0,
+     "text": "entire city's economy stronger. Yes,"
+    },
+    {
+     "t": 53.6,
+     "text": "even for the 1% being taxed. Voters put"
+    },
+    {
+     "t": 55.8,
+     "text": "their trust in us to deliver on a bold"
+    },
+    {
+     "t": 57.4,
+     "text": "promise to cut costs and make New York"
+    },
+    {
+     "t": 59.6,
+     "text": "City affordable for everyone. This is"
+    },
+    {
+     "t": 62.1,
+     "text": "how we do it."
+    },
+    {
+     "t": 64.84,
+     "text": "[music]"
+    }
+   ]
   },
   {
    "link": "/mayors-office/news/2026/12/mayor-mamdani-announces-construction-underway-on-five-new-public.html",
@@ -10748,7 +10883,7 @@
    "has_mayor_quotes": false,
    "youtube_url": "https://www.youtube.com/watch?v=tKYb9XTqkWk",
    "youtube_video_id": "tKYb9XTqkWk",
-   "youtube_duration": 0
+   "youtube_duration": 1305
   },
   {
    "link": "/site/dsny/news/26-048/every-last-leftover-",
@@ -29118,7 +29253,7 @@
    "has_mayor_quotes": false,
    "youtube_url": "https://www.youtube.com/watch?v=VHZy0ob2-TA",
    "youtube_video_id": "VHZy0ob2-TA",
-   "youtube_duration": 0
+   "youtube_duration": 1180
   },
   {
    "link": "/site/dsny/news/26-046/no-trash-composting-recycling-collection-thanksgiving-day-thursday-november-26-2026",
@@ -29797,7 +29932,7 @@
    "has_mayor_quotes": false,
    "youtube_url": "https://www.youtube.com/watch?v=5eZrg-FCYQg",
    "youtube_video_id": "5eZrg-FCYQg",
-   "youtube_duration": 0
+   "youtube_duration": 1676
   },
   {
    "link": "/youtube/pvWPODwmU7g",
@@ -32044,7 +32179,7 @@
    "has_mayor_quotes": false,
    "youtube_url": "https://www.youtube.com/watch?v=touohB4ScR0",
    "youtube_video_id": "touohB4ScR0",
-   "youtube_duration": 0
+   "youtube_duration": 1245
   },
   {
    "link": "/mayors-office/news/2026/11/transcript--mayor-mamdani-joins-governor-hochul-to-make-housing-.html",
@@ -520446,7 +520581,10 @@
    "mayor_quotes": [],
    "has_mayor_quotes": false,
    "word_count": 10371,
-   "mayor_word_count": 5169
+   "mayor_word_count": 5169,
+   "youtube_url": "https://www.youtube.com/watch?v=iazY_UDQdck",
+   "youtube_video_id": "iazY_UDQdck",
+   "youtube_duration": 6075
   },
   {
    "link": "/youtube/CZc8ONfUuMg",
@@ -523736,9 +523874,9 @@
   }
  ],
  "youtube_coverage": {
-  "channel_videos": 326,
-  "covered": 315,
-  "listing_degraded": true,
+  "channel_videos": 327,
+  "covered": 316,
+  "listing_degraded": false,
   "unaccounted": [
    {
     "id": "m6mYJBaDQLw",
@@ -523796,12 +523934,11 @@
     "date": "20260218"
    }
   ],
-  "last_ingest": "2026-12-07",
-  "captions_enabled": false,
-  "rate_limited": false,
-  "listed_this_run": 15
+  "last_ingest": "2026-12-08",
+  "captions_enabled": true,
+  "rate_limited": false
  },
- "youtube_last_run": "2026-12-08T06:39:45Z",
+ "youtube_last_run": "2026-12-08T14:01:04Z",
  "external_last_run": "2026-12-08T06:35:01Z",
  "agencies_last_run": "2026-12-08T00:22:54Z"
 }
