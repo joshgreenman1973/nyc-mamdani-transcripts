@@ -524223,12 +524223,12 @@
     "date": "20260218"
    }
   ],
-  "last_ingest": "2026-12-08",
-  "captions_enabled": false,
+  "last_ingest": "2026-12-09",
+  "captions_enabled": true,
   "rate_limited": false,
   "listed_this_run": 15
  },
- "youtube_last_run": "2026-12-09T04:27:31Z",
+ "youtube_last_run": "2026-12-09T13:40:17Z",
  "external_last_run": "2026-12-09T04:22:52Z",
  "agencies_last_run": "2026-12-08T22:16:30Z"
 }
