@@ -531725,12 +531725,12 @@
     "date": "20260218"
    }
   ],
-  "last_ingest": "2026-12-10",
-  "captions_enabled": false,
+  "last_ingest": "2026-12-11",
+  "captions_enabled": true,
   "rate_limited": false,
   "listed_this_run": 15
  },
- "youtube_last_run": "2026-12-11T09:58:59Z",
+ "youtube_last_run": "2026-12-11T13:17:56Z",
  "external_last_run": "2026-12-11T09:54:25Z",
  "agencies_last_run": "2026-12-11T04:11:04Z"
 }
