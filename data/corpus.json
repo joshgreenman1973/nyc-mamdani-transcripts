@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T03:55:52Z",
+ "generated_at": "2026-12-12T10:19:52Z",
  "from_date": "2026-01-01",
  "source": "https://www.nyc.gov/mayors-office/news/",
  "total": 1768,
@@ -19,18 +19,18 @@
  "source_counts": {
   "doh": 66,
   "nyc.gov": 1096,
+  "dcas": 37,
+  "tlc": 9,
   "youtube": 202,
   "dca": 77,
   "sbs": 10,
   "dsny": 45,
   "fdny": 29,
-  "dcas": 37,
   "nypd": 18,
   "dep": 30,
   "mome": 17,
   "dot": 80,
   "immigrants": 5,
-  "tlc": 9,
   "hpd": 40,
   "acs": 2,
   "wnyc": 1,
@@ -532205,7 +532205,7 @@
   "rate_limited": false,
   "listed_this_run": 15
  },
- "youtube_last_run": "2026-12-12T04:01:02Z",
- "external_last_run": "2026-12-12T03:56:24Z",
+ "youtube_last_run": "2026-12-12T10:25:04Z",
+ "external_last_run": "2026-12-12T10:20:25Z",
  "agencies_last_run": "2026-12-12T04:00:55Z"
 }
