@@ -536451,12 +536451,12 @@
     "date": "20260218"
    }
   ],
-  "last_ingest": "2026-12-12",
-  "captions_enabled": false,
+  "last_ingest": "2026-12-13",
+  "captions_enabled": true,
   "rate_limited": false,
   "listed_this_run": 15
  },
- "youtube_last_run": "2026-12-13T08:19:53Z",
+ "youtube_last_run": "2026-12-13T13:18:59Z",
  "external_last_run": "2026-12-13T08:15:09Z",
  "agencies_last_run": "2026-12-12T04:00:55Z"
 }
