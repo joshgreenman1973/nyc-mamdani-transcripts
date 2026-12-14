@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13T08:14:37Z",
+ "generated_at": "2026-12-14T02:18:46Z",
  "from_date": "2026-01-01",
  "source": "https://www.nyc.gov/mayors-office/news/",
  "total": 1769,
@@ -536452,11 +536452,11 @@
    }
   ],
   "last_ingest": "2026-12-13",
-  "captions_enabled": true,
+  "captions_enabled": false,
   "rate_limited": false,
   "listed_this_run": 15
  },
- "youtube_last_run": "2026-12-13T13:18:59Z",
- "external_last_run": "2026-12-13T08:15:09Z",
+ "youtube_last_run": "2026-12-14T02:24:15Z",
+ "external_last_run": "2026-12-14T02:19:20Z",
  "agencies_last_run": "2026-12-12T04:00:55Z"
 }
