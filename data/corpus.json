@@ -548243,12 +548243,12 @@
     "date": "20260218"
    }
   ],
-  "last_ingest": "2026-12-15",
-  "captions_enabled": false,
+  "last_ingest": "2026-12-16",
+  "captions_enabled": true,
   "rate_limited": false,
   "listed_this_run": 15
  },
- "youtube_last_run": "2026-12-16T09:06:33Z",
+ "youtube_last_run": "2026-12-16T13:17:48Z",
  "external_last_run": "2026-12-16T09:01:31Z",
  "agencies_last_run": "2026-12-16T09:06:27Z"
 }
