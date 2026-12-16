@@ -34,7 +34,9 @@ BASE = "https://www.nyc.gov"
 LISTING = BASE + "/bin/nyc/articlesearch.json"
 PATHS = "/content/nycgov/mayors-office/en/news"
 FROM_DATE = "2026-01-01"  # Mamdani took office
-PAGE_SIZE = 100
+# nyc.gov began answering 400 to large pages on Dec. 16, 2026. 20 works; 24 and
+# up did not.
+PAGE_SIZE = 20
 UA = "Mozilla/5.0 (mamdani-transcript-archive; josh.greenman@gmail.com)"
 SLEEP = 0.25
 
