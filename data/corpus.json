@@ -557170,12 +557170,12 @@
     "date": "20260218"
    }
   ],
-  "last_ingest": "2026-12-20",
-  "captions_enabled": false,
+  "last_ingest": "2026-12-21",
+  "captions_enabled": true,
   "rate_limited": false,
   "listed_this_run": 15
  },
- "youtube_last_run": "2026-12-20T23:00:49Z",
+ "youtube_last_run": "2026-12-21T13:17:48Z",
  "external_last_run": "2026-12-20T22:56:10Z",
  "agencies_last_run": "2026-12-18T23:18:05Z"
 }
