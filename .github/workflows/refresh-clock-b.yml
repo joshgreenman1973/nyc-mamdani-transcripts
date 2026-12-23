@@ -1,0 +1,28 @@
+name: Refresh clock b
+
+# Starts the refresh on time. GitHub runs schedules hours late, so this asks for
+# an hourly start, and whichever ones arrive early wait for the next slot. There
+# are two of these because GitHub delays each workflow separately. Slot times and
+# the reasoning are in scripts/refresh_clock.py.
+on:
+  schedule:
+    - cron: "51 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  clock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+      - run: python3 scripts/refresh_clock.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLOCK_WORKFLOW: refresh-clock-b.yml
+          CLOCK_OFFSET_MIN: "5"

@@ -317,6 +317,69 @@ def crawl_index_agency(ag, items, have, probes, budget):
     return added, probes
 
 
+LISTING_MAX_PAGES = 15      # 10 releases a page
+
+
+def release_key(url: str) -> str:
+    """The part of a release URL that identifies it; the trailing slug can vary."""
+    return re.sub(r"(/news/[^/]+)/.*", r"\1", url)
+
+
+def crawl_listing(ag, items, have, skipped, probes, budget):
+    """Catch releases the id walk cannot reach, using the newsroom's own listing.
+
+    The walk assumes every release takes the next number. Some don't (HPD
+    21a-26, ACS's p01-26 series, DCAS 035-27), and a jump longer than GAP_LIMIT
+    ends it early. Returns (added, probes, ok); ok is False when the listing
+    came back unreadable or empty, which a working newsroom never is.
+    """
+    slug = ag["slug"]
+    known = {release_key(u) for u in have if u} | set(skipped)
+    titles = {(it.get("title"), it.get("iso_date")) for it in items if it.get("source") == slug}
+    year = FROM_ISO[:4]
+    found: dict[str, str] = {}
+    for page in range(1, LISTING_MAX_PAGES + 1):
+        if probes >= budget:
+            break
+        res = fetch_redirect(
+            f"{BASE}/site/{slug}/lscs/NewsFilterService.page?category=all&contentType=all"
+            f"&startDate=01/01/{year}&endDate=12/31/{time.strftime('%Y')}"
+            f"&language=english&pageNumber={page}")
+        probes += 1
+        time.sleep(SLEEP)
+        if not res:
+            break
+        new = {release_key(BASE + p): BASE + p for p in
+               re.findall(rf"/site/{slug}/news/[^\"'\\<\s]+", res[1].replace("\\/", "/"))}
+        if not set(new) - set(found):
+            break
+        found.update(new)
+    if not found:
+        print(f"  [{slug}] newsroom listing empty or unreadable", file=sys.stderr)
+        return 0, probes, False
+
+    wanted = re.compile(rf"/news/(?:{ag['listing_re']})$")
+    added = 0
+    for key, url in sorted(found.items()):
+        if key in known or not wanted.search(key) or probes >= budget:
+            continue
+        res = fetch_redirect(url)
+        probes += 1
+        time.sleep(SLEEP)
+        if not res:
+            continue
+        item = parse_release(res[0], res[1], slug)
+        if not item or not item["text"] or (item["title"], item["iso_date"]) in titles:
+            skipped.append(key)     # a media-mention stub or a repeat: don't refetch daily
+            continue
+        items.append(item)
+        have.add(res[0])
+        titles.add((item["title"], item["iso_date"]))
+        added += 1
+    print(f"  [{slug}] +{added} from the newsroom listing ({len(found)} listed)", flush=True)
+    return added, probes, True
+
+
 def main() -> int:
     cfg = json.loads(CONFIG.read_text())
     agencies = cfg.get("agencies", [])
@@ -366,6 +429,17 @@ def main() -> int:
             print(f"  budget {BUDGET} reached — stopping; resume next run.", file=sys.stderr)
             break
 
+    # Releases those walks could not reach.
+    skipped = data.setdefault("agency_listing_skipped", [])
+    broken = []
+    for ag in agencies:
+        if probes >= BUDGET or not ag.get("listing_re"):
+            continue
+        ad, probes, ok = crawl_listing(ag, items, have, skipped, probes, BUDGET)
+        added += ad
+        if not ok:
+            broken.append(ag["slug"])
+
     # Index-strategy agencies (slug-URL newsrooms on the ls-col-body template).
     for ag in cfg.get("index_agencies", []):
         if probes >= BUDGET:
@@ -399,6 +473,10 @@ def main() -> int:
     CORPUS.write_text(json.dumps(data, ensure_ascii=False))
 
     print(f"Agency releases: added {added}, corpus now {len(items)} items.")
+    if broken:
+        # Everything found is saved; the exit code makes the run say so.
+        print(f"Newsroom listing failed for: {', '.join(broken)}", file=sys.stderr)
+        return 1
     return 0
 
 

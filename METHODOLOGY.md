@@ -86,14 +86,15 @@ reliability.
   transcript,"** filterable individually under **Source / agency**, and kept
   out of the plain-language semantic index.
 
-  *How they're crawled.* Agency newsrooms run on an older content management system whose listing feed
-  resists headless scraping. `scrape_agencies.py` uses two strategies, configured
+  *How they're crawled.* Agency newsrooms run on an older content management system. `scrape_agencies.py` uses two strategies, configured
   in `agencies.json`:
   - **Numeric:** most newsrooms give each release a numeric, year-scoped URL id,
     and requesting `/site/<agency>/news/<id>/x` redirects to the canonical
     article — so the crawler walks each agency's ids upward until a run of
     misses. The highest id seen per agency is remembered in the corpus so daily
-    refreshes are incremental.
+    refreshes are incremental. Some releases skip ahead or break the numbering,
+    so for every numeric agency except the NYPD the crawler also reads the
+    newsroom's own listing and adds any press release the walk did not reach.
   - **Index:** a second group uses slug URLs (no numeric id) on a different page
     template (`ls-col-body`). For these the crawler scrapes the agency's
     press-release **index page** for release links and parses each; the article
@@ -133,8 +134,9 @@ contain transcription errors.
 
 ## Refresh cadence
 
-A scheduled job re-runs the scraper every day at approximately 7&nbsp;a.m.
-Eastern. New articles are appended; existing entries are not re-fetched. The
+The scrapers run twice a day, at 11:00 and 20:00 UTC (6&nbsp;a.m. and 3&nbsp;p.m.
+Eastern in winter, an hour later in summer). GitHub, which hosts the job, sometimes
+starts it hours late. New articles are appended; existing entries are not re-fetched. The
 "Last refreshed" timestamp at the top of the page reflects the last run.
 
 ## Classification
