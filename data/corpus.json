@@ -2,14 +2,14 @@
  "generated_at": "2026-12-22T23:59:52Z",
  "from_date": "2026-01-01",
  "source": "https://www.nyc.gov/mayors-office/news/",
- "total": 1827,
+ "total": 1829,
  "type_counts": {
   "agency_release": 477,
   "other": 572,
   "media_appearance": 91,
+  "video": 209,
   "executive_order": 184,
   "speech": 45,
-  "video": 207,
   "press_conference": 185,
   "ceremony": 37,
   "statement": 22,
@@ -316,6 +316,301 @@
    "has_mayor_quotes": false
   },
   {
+   "link": "/youtube/ZaqNkLAYybE",
+   "url": "https://www.youtube.com/watch?v=ZaqNkLAYybE",
+   "youtube_url": "https://www.youtube.com/watch?v=ZaqNkLAYybE",
+   "youtube_video_id": "ZaqNkLAYybE",
+   "youtube_duration": 0,
+   "title": "Meet City Hall’s Masters of Time",
+   "date": "December 22, 2026",
+   "iso_date": "2026-12-22",
+   "type": "video",
+   "source": "youtube",
+   "reliability": "verified",
+   "text": "I always quote Yogi Berra. This is the time of year when it gets late early. I love it. My name is Marvin Schneider. I am the clock master of the City of New York. My name is Forrest Markowitz, and I am the assistant clock master of the City of New York. Oh I've been the clock master since 1992. And I have been the assistant clock master since 1992. The Office of Clock Master is to restore and maintain antique public clocks belonging to the City of New York. This is the speaker's office. It's not that I know the speaker, but I know the clock. *ding, ding* *ding, ding* It’s a little early but that's okay. Yeah. It shows its age. We come in. Of course, we have coffee. We wind the clock. This is all weight driven. No batteries, no electricity. What we're here to do today is to reset the clock for conversion back to Eastern Standard Time. What's your position on keeping daylight savings time? I don't think that there's really a savings. A lot of the impetus behind this was from the higher classes. It wasn't necessarily for the good of the average person. It was World War I and powers that be wanted the workers to be able to work longer. And they could also squeeze out one extra hour of of these folks working in factories. The financial thing — it is actually what propelled me into this role. We'd be going past the tower clock at Broadway and Leonard Street. It's a tremendous clock. It was not working. It was emblematic of the city. Nothing worked right, even the clocks. Do you guys know of an old folk rock group from the 60s called the Mamas and the Papas? They had a song called called 12:30, and the opening line was: We used to live in New York City. Everything there was dark and dreary. We lived downtown. So on and so forth. Were a clock always read 12:30? That was the clock. With a clock that always said 12:30. So you were the beginning of the comeback of the city by fixing that clock? It was serendipity. Let's put it that way. The city got Mr. Rohatyn, right? And the clocks were lucky enough for us to be able to help them. You've seen it since then until now, how does it compare? There is no comparison. It's much better. Much better. They were sympathetic in a way. But they said we don't have enough money for that. We can't give you permission to do anything that is not within your job description.",
+   "word_count": 444,
+   "speakers": [],
+   "mayor_quotes": [],
+   "mayor_text": "I always quote Yogi Berra. This is the time of year when it gets late early. I love it. My name is Marvin Schneider. I am the clock master of the City of New York. My name is Forrest Markowitz, and I am the assistant clock master of the City of New York. Oh I've been the clock master since 1992. And I have been the assistant clock master since 1992. The Office of Clock Master is to restore and maintain antique public clocks belonging to the City of New York. This is the speaker's office. It's not that I know the speaker, but I know the clock. *ding, ding* *ding, ding* It’s a little early but that's okay. Yeah. It shows its age. We come in. Of course, we have coffee. We wind the clock. This is all weight driven. No batteries, no electricity. What we're here to do today is to reset the clock for conversion back to Eastern Standard Time. What's your position on keeping daylight savings time? I don't think that there's really a savings. A lot of the impetus behind this was from the higher classes. It wasn't necessarily for the good of the average person. It was World War I and powers that be wanted the workers to be able to work longer. And they could also squeeze out one extra hour of of these folks working in factories. The financial thing — it is actually what propelled me into this role. We'd be going past the tower clock at Broadway and Leonard Street. It's a tremendous clock. It was not working. It was emblematic of the city. Nothing worked right, even the clocks. Do you guys know of an old folk rock group from the 60s called the Mamas and the Papas? They had a song called called 12:30, and the opening line was: We used to live in New York City. Everything there was dark and dreary. We lived downtown. So on and so forth. Were a clock always read 12:30? That was the clock. With a clock that always said 12:30. So you were the beginning of the comeback of the city by fixing that clock? It was serendipity. Let's put it that way. The city got Mr. Rohatyn, right? And the clocks were lucky enough for us to be able to help them. You've seen it since then until now, how does it compare? There is no comparison. It's much better. Much better. They were sympathetic in a way. But they said we don't have enough money for that. We can't give you permission to do anything that is not within your job description.",
+   "mayor_word_count": 444,
+   "has_mayor_quotes": false,
+   "caption_source": "manual",
+   "video_segments": [
+    {
+     "t": 7.3,
+     "text": "I always quote Yogi Berra."
+    },
+    {
+     "t": 10.05,
+     "text": "This is the time of year when it gets late early."
+    },
+    {
+     "t": 15.6,
+     "text": "I love it."
+    },
+    {
+     "t": 21.94,
+     "text": "My name is Marvin Schneider."
+    },
+    {
+     "t": 23.69,
+     "text": "I am the clock master of the City of New York."
+    },
+    {
+     "t": 26.44,
+     "text": "My name is Forrest Markowitz,"
+    },
+    {
+     "t": 28.36,
+     "text": "and I am the assistant clock master of the City of New York."
+    },
+    {
+     "t": 32.74,
+     "text": "Oh I've been the clock master since 1992."
+    },
+    {
+     "t": 36.58,
+     "text": "And I have been the assistant clock master since 1992."
+    },
+    {
+     "t": 40.33,
+     "text": "The Office of Clock Master is to restore and maintain"
+    },
+    {
+     "t": 44.88,
+     "text": "antique public clocks belonging to the City of New York."
+    },
+    {
+     "t": 50.76,
+     "text": "This is the speaker's office."
+    },
+    {
+     "t": 54.05,
+     "text": "It's not that I know the speaker,"
+    },
+    {
+     "t": 57.18,
+     "text": "but I know the clock."
+    },
+    {
+     "t": 58.52,
+     "text": "*ding, ding*"
+    },
+    {
+     "t": 60.44,
+     "text": "*ding, ding*"
+    },
+    {
+     "t": 60.85,
+     "text": "It’s a little early"
+    },
+    {
+     "t": 62.6,
+     "text": "but that's okay."
+    },
+    {
+     "t": 63.35,
+     "text": "Yeah."
+    },
+    {
+     "t": 65.31,
+     "text": "It shows its age."
+    },
+    {
+     "t": 66.57,
+     "text": "We come in."
+    },
+    {
+     "t": 67.73,
+     "text": "Of course, we have coffee."
+    },
+    {
+     "t": 69.53,
+     "text": "We wind the clock."
+    },
+    {
+     "t": 71.07,
+     "text": "This is all weight driven."
+    },
+    {
+     "t": 73.32,
+     "text": "No batteries, no electricity."
+    },
+    {
+     "t": 75.78,
+     "text": "What we're here to do today is to reset the clock"
+    },
+    {
+     "t": 80.41,
+     "text": "for conversion back to Eastern Standard Time."
+    },
+    {
+     "t": 85.17,
+     "text": "What's your position on"
+    },
+    {
+     "t": 87.55,
+     "text": "keeping daylight savings time?"
+    },
+    {
+     "t": 89.34,
+     "text": "I don't think that there's really a savings."
+    },
+    {
+     "t": 92.26,
+     "text": "A lot of the impetus behind this was from the higher classes."
+    },
+    {
+     "t": 97.22,
+     "text": "It wasn't necessarily for the good of the average person."
+    },
+    {
+     "t": 102.31,
+     "text": "It was World War I"
+    },
+    {
+     "t": 104.48,
+     "text": "and powers that be wanted the workers to be able to work longer."
+    },
+    {
+     "t": 109.15,
+     "text": "And they could also squeeze out one extra hour of of these folks"
+    },
+    {
+     "t": 114.16,
+     "text": "working in factories."
+    },
+    {
+     "t": 124.12,
+     "text": "The financial thing —"
+    },
+    {
+     "t": 125.71,
+     "text": "it is actually what propelled me into this role."
+    },
+    {
+     "t": 130.63,
+     "text": "We'd be going past the tower clock"
+    },
+    {
+     "t": 134.59,
+     "text": "at Broadway and Leonard Street."
+    },
+    {
+     "t": 137.85,
+     "text": "It's a tremendous clock. It was not working."
+    },
+    {
+     "t": 141.18,
+     "text": "It was emblematic of the city."
+    },
+    {
+     "t": 143.1,
+     "text": "Nothing worked right, even the clocks."
+    },
+    {
+     "t": 146.23,
+     "text": "Do you guys know of an old folk rock group from the 60s called"
+    },
+    {
+     "t": 148.77,
+     "text": "the Mamas and the Papas?"
+    },
+    {
+     "t": 150.69,
+     "text": "They had a song called called 12:30, and the opening line was:"
+    },
+    {
+     "t": 155.74,
+     "text": "We used to live in New York City."
+    },
+    {
+     "t": 157.99,
+     "text": "Everything there was dark and dreary."
+    },
+    {
+     "t": 159.95,
+     "text": "We lived downtown."
+    },
+    {
+     "t": 161.12,
+     "text": "So on and so forth."
+    },
+    {
+     "t": 162.16,
+     "text": "Were a clock always read 12:30?"
+    },
+    {
+     "t": 164.91,
+     "text": "That was the clock."
+    },
+    {
+     "t": 172.59,
+     "text": "With a clock that always said 12:30."
+    },
+    {
+     "t": 178.14,
+     "text": "So you were the beginning of the comeback of the city"
+    },
+    {
+     "t": 180.22,
+     "text": "by fixing that clock?"
+    },
+    {
+     "t": 181.56,
+     "text": "It was serendipity."
+    },
+    {
+     "t": 182.64,
+     "text": "Let's put it that way."
+    },
+    {
+     "t": 185.39,
+     "text": "The city got Mr. Rohatyn, right?"
+    },
+    {
+     "t": 188.6,
+     "text": "And the clocks were lucky enough"
+    },
+    {
+     "t": 192.98,
+     "text": "for us to be able to help them."
+    },
+    {
+     "t": 197.53,
+     "text": "You've seen it since then until now, how does it compare?"
+    },
+    {
+     "t": 200.62,
+     "text": "There is no comparison."
+    },
+    {
+     "t": 202.28,
+     "text": "It's much better."
+    },
+    {
+     "t": 205.25,
+     "text": "Much better."
+    },
+    {
+     "t": 240.37,
+     "text": "They were sympathetic in a way."
+    },
+    {
+     "t": 242.12,
+     "text": "But they said we don't have enough money for that."
+    },
+    {
+     "t": 245.2,
+     "text": "We can't give you permission"
+    },
+    {
+     "t": 246.75,
+     "text": "to do anything that is not within your job description."
+    }
+   ]
+  },
+  {
    "link": "/mayors-office/news/2026/12/emergency-executive-order-no--2-70.html",
    "url": "https://www.nyc.gov/mayors-office/news/2026/12/emergency-executive-order-no--2-70.html",
    "title": "Emergency Executive Order No. 2.70",
@@ -386,6 +681,197 @@
    "mayor_text": "The job of government is not to make promises, but to deliver,",
    "mayor_word_count": 12,
    "has_mayor_quotes": true
+  },
+  {
+   "link": "/youtube/SPs7eBSR1fk",
+   "url": "https://www.youtube.com/watch?v=SPs7eBSR1fk",
+   "youtube_url": "https://www.youtube.com/watch?v=SPs7eBSR1fk",
+   "youtube_video_id": "SPs7eBSR1fk",
+   "youtube_duration": 0,
+   "title": "Remembering Jacky Liang.  请节哀.",
+   "date": "December 21, 2026",
+   "iso_date": "2026-12-21",
+   "type": "video",
+   "source": "youtube",
+   "reliability": "verified",
+   "text": "Good morning. I want to begin by expressing my deepest condolences to Jackie's family. Many of you traveled thousands of miles to grieve a father, a brother, a son, a cousin, someone that you loved with all of your hearts. I am grateful that in this darkest of moments, you have each other for solace. When asked to describe how Jackie walked through the world, his cousin and his best friend Jimmy used the Cantonese word house. He said that while it does not translate directly into English, at its essence, it means filial piety, a deep sense of obligation toward one's family and elders. And to hear Jimmy use it to describe Jackie, it is clear that the word carries an even deeper meaning. devotion to family, to the dreams that carried him to our city from halfway across the world, to his friends, to the better life he was working so tirelessly to build. House devotion. That is how I want to remember Jackie. Jackie was devoted to the people he loved, those who loved him back so deeply. If you open his WeChat profile and scroll back to March, you will find a picture that Jackie posted when he returned home to Nping. It is a picture of his mother with a caption describing her as his son, his moon, his stars. That is house. When I visited Jimmy's home, I saw physical proof of the devotion Jackie and Jimmy held to fulfilling their dream of one day opening a push cart to sell steamed rice rolls. Their workshop was full of restaurant equipment Jackie was fixing. evidence of the ambition Jackie held, the hard work he was putting in even after working as a cook six days a week from early in the morning until late in the evening. Hard work to make it real. If that is not devotion, what is? If you were lucky enough to be one of Jackie's friends, you felt his devotion every time he cooked for a party. Money was tight and still he would make 10 course meals, the table piled high with rice noodles and herbal soups. And though Jackie gave so much of himself to others than he gave to himself, we saw glimpses of that same devotion in the moments he made for joy and rest. Jackie liked to sing the same one or two songs all the time, loudest in the shower, where he would perform impromptu karaoke sessions. He adored Macy's and loved the jacket he bought there, wearing it as often as he could. When he had a few free moments, he and Jimmy would go running on American Veterans Memorial Pier in Bay Ridge or go to Costco for their favorite delicacy, the $150 hot dogs. And when he was home, he would still be hard at work practicing his English by watching movies or speaking along in his quiet voice to Tik Tok tutorials. That too was devotion to a future greater than the past. And Jackie was deeply devoted to our city, the city where he saw himself building a brand new life, where he greeted up people on the street with a big smile. I am so heartbroken that his devotion to New York was repaid with such cruelty. Jackie deserved so much better. And I am heartbroken that so many of our Asian-American neighbors saw themselves, their families, and their deepest fears reflected in the horror of Jackie's killing. As we pursue justice for Jackie, let us strive too to build a city that honors his extraordinary life. Let us take the devotion that defined his time here and extend it to every one of our neighbors as we fill our city with a unity of purpose so that every New Yorker can get home after a long day of work and so that every New Yorker can live out their dreams in the city that they love. After all, that's what Jimmy said about how Jackie felt about New York. He loved it here. We loved him here, too. I will forever feel a deep sorrow that the love that filled his years in New York was met with cruelty in his final moments. If only he could have known the impact he made on this city. If only we could have shown him how much we loved him back. To Jackie's family, we are with you as you mourn. Ching. Thank you.",
+   "word_count": 746,
+   "speakers": [],
+   "mayor_quotes": [],
+   "mayor_text": "Good morning. I want to begin by expressing my deepest condolences to Jackie's family. Many of you traveled thousands of miles to grieve a father, a brother, a son, a cousin, someone that you loved with all of your hearts. I am grateful that in this darkest of moments, you have each other for solace. When asked to describe how Jackie walked through the world, his cousin and his best friend Jimmy used the Cantonese word house. He said that while it does not translate directly into English, at its essence, it means filial piety, a deep sense of obligation toward one's family and elders. And to hear Jimmy use it to describe Jackie, it is clear that the word carries an even deeper meaning. devotion to family, to the dreams that carried him to our city from halfway across the world, to his friends, to the better life he was working so tirelessly to build. House devotion. That is how I want to remember Jackie. Jackie was devoted to the people he loved, those who loved him back so deeply. If you open his WeChat profile and scroll back to March, you will find a picture that Jackie posted when he returned home to Nping. It is a picture of his mother with a caption describing her as his son, his moon, his stars. That is house. When I visited Jimmy's home, I saw physical proof of the devotion Jackie and Jimmy held to fulfilling their dream of one day opening a push cart to sell steamed rice rolls. Their workshop was full of restaurant equipment Jackie was fixing. evidence of the ambition Jackie held, the hard work he was putting in even after working as a cook six days a week from early in the morning until late in the evening. Hard work to make it real. If that is not devotion, what is? If you were lucky enough to be one of Jackie's friends, you felt his devotion every time he cooked for a party. Money was tight and still he would make 10 course meals, the table piled high with rice noodles and herbal soups. And though Jackie gave so much of himself to others than he gave to himself, we saw glimpses of that same devotion in the moments he made for joy and rest. Jackie liked to sing the same one or two songs all the time, loudest in the shower, where he would perform impromptu karaoke sessions. He adored Macy's and loved the jacket he bought there, wearing it as often as he could. When he had a few free moments, he and Jimmy would go running on American Veterans Memorial Pier in Bay Ridge or go to Costco for their favorite delicacy, the $150 hot dogs. And when he was home, he would still be hard at work practicing his English by watching movies or speaking along in his quiet voice to Tik Tok tutorials. That too was devotion to a future greater than the past. And Jackie was deeply devoted to our city, the city where he saw himself building a brand new life, where he greeted up people on the street with a big smile. I am so heartbroken that his devotion to New York was repaid with such cruelty. Jackie deserved so much better. And I am heartbroken that so many of our Asian-American neighbors saw themselves, their families, and their deepest fears reflected in the horror of Jackie's killing. As we pursue justice for Jackie, let us strive too to build a city that honors his extraordinary life. Let us take the devotion that defined his time here and extend it to every one of our neighbors as we fill our city with a unity of purpose so that every New Yorker can get home after a long day of work and so that every New Yorker can live out their dreams in the city that they love. After all, that's what Jimmy said about how Jackie felt about New York. He loved it here. We loved him here, too. I will forever feel a deep sorrow that the love that filled his years in New York was met with cruelty in his final moments. If only he could have known the impact he made on this city. If only we could have shown him how much we loved him back. To Jackie's family, we are with you as you mourn. Ching. Thank you.",
+   "mayor_word_count": 746,
+   "has_mayor_quotes": false,
+   "caption_source": "manual",
+   "video_segments": [
+    {
+     "t": 0.32,
+     "text": "Good morning. I want to begin by expressing  my deepest condolences to Jackie's family."
+    },
+    {
+     "t": 11.04,
+     "text": "Many of you traveled thousands of miles to  grieve a father, a brother, a son, a cousin,"
+    },
+    {
+     "t": 21.44,
+     "text": "someone that you loved with all of your hearts.  I am grateful that in this darkest of moments,"
+    },
+    {
+     "t": 29.92,
+     "text": "you have each other for solace. When asked to  describe how Jackie walked through the world,"
+    },
+    {
+     "t": 37.84,
+     "text": "his cousin and his best friend Jimmy used the  Cantonese word house. He said that while it"
+    },
+    {
+     "t": 45.44,
+     "text": "does not translate directly into English, at its  essence, it means filial piety, a deep sense of"
+    },
+    {
+     "t": 52.88,
+     "text": "obligation toward one's family and elders.  And to hear Jimmy use it to describe Jackie,"
+    },
+    {
+     "t": 61.92,
+     "text": "it is clear that the word carries an even deeper  meaning. devotion to family, to the dreams that"
+    },
+    {
+     "t": 70.56,
+     "text": "carried him to our city from halfway across the  world, to his friends, to the better life he was"
+    },
+    {
+     "t": 77.2,
+     "text": "working so tirelessly to build. House devotion.  That is how I want to remember Jackie. Jackie was"
+    },
+    {
+     "t": 88.0,
+     "text": "devoted to the people he loved, those who loved  him back so deeply. If you open his WeChat profile"
+    },
+    {
+     "t": 96.16,
+     "text": "and scroll back to March, you will find a picture  that Jackie posted when he returned home to Nping."
+    },
+    {
+     "t": 104.24,
+     "text": "It is a picture of his mother with a caption  describing her as his son, his moon, his stars."
+    },
+    {
+     "t": 113.28,
+     "text": "That is house. When I visited Jimmy's home, I saw  physical proof of the devotion Jackie and Jimmy"
+    },
+    {
+     "t": 122.16,
+     "text": "held to fulfilling their dream of one day opening  a push cart to sell steamed rice rolls. Their"
+    },
+    {
+     "t": 128.48,
+     "text": "workshop was full of restaurant equipment Jackie  was fixing. evidence of the ambition Jackie held,"
+    },
+    {
+     "t": 135.76,
+     "text": "the hard work he was putting in even after  working as a cook six days a week from early in"
+    },
+    {
+     "t": 141.84,
+     "text": "the morning until late in the evening. Hard work  to make it real. If that is not devotion, what is?"
+    },
+    {
+     "t": 151.92,
+     "text": "If you were lucky enough to be one of Jackie's  friends, you felt his devotion every time he"
+    },
+    {
+     "t": 156.88,
+     "text": "cooked for a party. Money was tight and still he  would make 10 course meals, the table piled high"
+    },
+    {
+     "t": 164.56,
+     "text": "with rice noodles and herbal soups. And though  Jackie gave so much of himself to others than"
+    },
+    {
+     "t": 172.24,
+     "text": "he gave to himself, we saw glimpses of that same  devotion in the moments he made for joy and rest."
+    },
+    {
+     "t": 180.48,
+     "text": "Jackie liked to sing the same one or two songs all  the time, loudest in the shower, where he would"
+    },
+    {
+     "t": 187.52,
+     "text": "perform impromptu karaoke sessions. He adored  Macy's and loved the jacket he bought there,"
+    },
+    {
+     "t": 194.56,
+     "text": "wearing it as often as he could. When he had a  few free moments, he and Jimmy would go running"
+    },
+    {
+     "t": 200.88,
+     "text": "on American Veterans Memorial Pier in Bay Ridge  or go to Costco for their favorite delicacy,"
+    },
+    {
+     "t": 206.56,
+     "text": "the $150 hot dogs. And when he was home, he would  still be hard at work practicing his English by"
+    },
+    {
+     "t": 214.16,
+     "text": "watching movies or speaking along in his quiet  voice to Tik Tok tutorials. That too was devotion"
+    },
+    {
+     "t": 220.64,
+     "text": "to a future greater than the past. And Jackie  was deeply devoted to our city, the city where"
+    },
+    {
+     "t": 228.08,
+     "text": "he saw himself building a brand new life, where he  greeted up people on the street with a big smile."
+    },
+    {
+     "t": 235.36,
+     "text": "I am so heartbroken that his devotion to New York  was repaid with such cruelty. Jackie deserved so"
+    },
+    {
+     "t": 243.76,
+     "text": "much better. And I am heartbroken that so many  of our Asian-American neighbors saw themselves,"
+    },
+    {
+     "t": 250.8,
+     "text": "their families, and their deepest fears reflected  in the horror of Jackie's killing. As we pursue"
+    },
+    {
+     "t": 258.8,
+     "text": "justice for Jackie, let us strive too to build a  city that honors his extraordinary life. Let us"
+    },
+    {
+     "t": 265.6,
+     "text": "take the devotion that defined his time here and  extend it to every one of our neighbors as we fill"
+    },
+    {
+     "t": 271.36,
+     "text": "our city with a unity of purpose so that every New  Yorker can get home after a long day of work and"
+    },
+    {
+     "t": 277.84,
+     "text": "so that every New Yorker can live out their dreams  in the city that they love. After all, that's"
+    },
+    {
+     "t": 286.0,
+     "text": "what Jimmy said about how Jackie felt about New  York. He loved it here. We loved him here, too."
+    },
+    {
+     "t": 296.4,
+     "text": "I will forever feel a deep sorrow that the  love that filled his years in New York was"
+    },
+    {
+     "t": 302.16,
+     "text": "met with cruelty in his final moments. If only he  could have known the impact he made on this city."
+    },
+    {
+     "t": 310.32,
+     "text": "If only we could have shown him how much  we loved him back. To Jackie's family,"
+    },
+    {
+     "t": 318.56,
+     "text": "we are with you as you mourn. Ching. Thank you."
+    }
+   ]
   },
   {
    "link": "/mayors-office/news/2026/12/transcript--mayor-mamdani-delivers-remarks-at-the-abyssinian-bap.html",
@@ -557502,12 +557988,12 @@
     "date": "20260218"
    }
   ],
-  "last_ingest": "2026-12-21",
-  "captions_enabled": false,
+  "last_ingest": "2026-12-23",
+  "captions_enabled": true,
   "rate_limited": false,
   "listed_this_run": 15
  },
- "youtube_last_run": "2026-12-23T00:05:20Z",
+ "youtube_last_run": "2026-12-23T13:17:45Z",
  "external_last_run": "2026-12-23T00:00:25Z",
  "agencies_last_run": "2026-12-23T00:05:13Z"
 }
