@@ -176,7 +176,7 @@
       THEMES = t;
       if (t && t.list) {
         CORPUS = t.list;
-        tagTopics();
+        applyBuildTags();
         return null;
       }
       return loadText(); // no list: fall back to loading everything first
@@ -189,7 +189,7 @@
     });
 
   function start() {
-    const items = CORPUS.items;
+    const items = CORPUS.items.filter((i) => !i._merged);
     $("#meta").textContent =
       `${CORPUS.total} items from ${formatRange(items)}. ` +
       `Last refreshed ${formatGenerated(CORPUS.generated_at)}.`;
@@ -227,11 +227,40 @@
     if (VIEW === "search") setTimeout(() => loadText().catch(() => {}), 50);
   }
 
-  // Attach each item's tagged themes, by index, for the topic filter.
-  function tagTopics() {
+  // Apply what build_topics.mjs worked out about each item: its themes (by
+  // index), and which YouTube items repeat an official transcript. A repeat is
+  // folded into the transcript's entry: hidden as a result of its own, and
+  // offered there as a "Watch" link.
+  function applyBuildTags() {
     ((THEMES && THEMES.itemTopics) || []).forEach((ids, i) => {
       if (CORPUS.items[i]) CORPUS.items[i]._topics = ids;
     });
+    const byLink = new Map(CORPUS.items.map((it) => [it.link, it]));
+    Object.entries((THEMES && THEMES.mergedVideos) || {}).forEach(([link, videoLinks]) => {
+      const transcript = byLink.get(link);
+      const videos = videoLinks.map((l) => byLink.get(l)).filter(Boolean);
+      if (!transcript || !videos.length) return;
+      transcript._videos = videos;
+      videos.forEach((v) => { v._merged = true; });
+    });
+    countItems();
+  }
+
+  // Totals shown on the page count a merged event once.
+  function countItems() {
+    const types = {};
+    const sources = {};
+    let total = 0;
+    CORPUS.items.forEach((it) => {
+      if (it._merged) return;
+      const src = it.source || "nyc.gov";
+      total++;
+      types[it.type] = (types[it.type] || 0) + 1;
+      sources[src] = (sources[src] || 0) + 1;
+    });
+    CORPUS.total = total;
+    CORPUS.type_counts = types;
+    CORPUS.source_counts = sources;
   }
 
   // Load the full text once and merge it into the rows already on the page.
@@ -247,9 +276,10 @@
             rows.has(it.link) ? Object.assign(rows.get(it.link), it) : it
           );
           CORPUS = full;
+          countItems();
         } else {
           CORPUS = full;
-          tagTopics();
+          applyBuildTags();
         }
         TEXT_READY = true;
         tagCoAppearances();
@@ -347,7 +377,7 @@
   function tagCoAppearances() {
     SPOTLIGHT_COUNT = 0;
     CORPUS.items.forEach((it) => {
-      it._withTisch = isTischCoAppearance(it);
+      it._withTisch = !it._merged && isTischCoAppearance(it);
       if (it._withTisch) SPOTLIGHT_COUNT++;
     });
   }
@@ -1384,6 +1414,7 @@
   }
 
   function itemPasses(it, enabledTypes, mayorOnly) {
+    if (it._merged) return false; // shown under its official transcript
     // "Only the Mayor's words" is a deliberate lens — it always applies, even to
     // a featured set.
     if (mayorOnly) {
@@ -1721,14 +1752,19 @@
       ext.textContent = linkLabel + " ↗";
       actions.append(ext);
       // If this nyc.gov event also has a YouTube video, expose it.
-      if (item.youtube_url) {
+      // A merged video was matched on its words, so it wins over a link matched
+      // on title alone, and its captions let the link jump to the first match.
+      const videos = item._videos || (item.youtube_url ? [item] : []);
+      videos.forEach((v, i) => {
         const yt = document.createElement("a");
-        yt.href = item.youtube_url;
+        yt.href = ytUrlWithTimestamp(v, re);
         yt.target = "_blank";
         yt.rel = "noopener";
-        yt.textContent = "Watch on YouTube ↗";
+        const jumps = yt.href.includes("&t=");
+        yt.textContent = (i ? "Watch another upload" : "Watch on YouTube") +
+          (jumps ? " at first match ↗" : " ↗");
         actions.append(yt);
-      }
+      });
     }
 
     const cal = calendarLink(item);

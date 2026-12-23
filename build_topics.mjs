@@ -156,6 +156,58 @@ function countHits(body, re) {
 const corpus = JSON.parse(readFileSync("data/corpus.json", "utf8"));
 const items = corpus.items;
 
+// ---- same event twice: video captions + official transcript ----------------
+// The YouTube scraper matches a new video to a transcript by title and date, but
+// a video is often captioned before City Hall posts its transcript, under a
+// different headline, so the event ends up in the archive twice. Pair them by
+// what was said: a video is merged into an official transcript when they are
+// dated within a week and at least half of the four-word sequences in EACH also
+// appear in the other. "Each" matters. It keeps apart a long event video that
+// contains one short transcribed speech, and a clip cut from a longer speech.
+// Nothing is removed from corpus.json; the page folds the video into the
+// transcript's entry, and the counts below skip it.
+const MERGE_MIN_SHARED = 0.5;
+const MERGE_MAX_DAYS = 7;
+const NOT_TRANSCRIPTS = new Set(["other", "executive_order", "op_ed"]);
+
+function fourWordSequences(text) {
+  const w = (text || "").toLowerCase().replace(/['’]/g, "").match(/[a-z0-9]+/g) || [];
+  const out = new Set();
+  for (let i = 0; i + 4 <= w.length; i++) out.add(w.slice(i, i + 4).join(" "));
+  return out;
+}
+
+const mergedVideos = {}; // official link -> [video link, closest match first]
+const merged = new Set(); // video items folded into a transcript
+{
+  const official = items
+    .filter((it) => (it.source || "nyc.gov") === "nyc.gov" && !NOT_TRANSCRIPTS.has(it.type) && it.iso_date)
+    .map((it) => ({ it, seq: fourWordSequences(it.text) }))
+    .filter((o) => o.seq.size);
+  const pairs = [];
+  for (const v of items) {
+    if (v.source !== "youtube" || !v.iso_date) continue;
+    const seq = fourWordSequences(v.text);
+    if (!seq.size) continue;
+    let best = null;
+    for (const o of official) {
+      const days = Math.abs(Date.parse(v.iso_date) - Date.parse(o.it.iso_date)) / 864e5;
+      if (days > MERGE_MAX_DAYS) continue;
+      let both = 0;
+      for (const x of seq) if (o.seq.has(x)) both++;
+      const shared = both / Math.max(seq.size, o.seq.size);
+      if (shared >= MERGE_MIN_SHARED && (!best || shared > best.shared)) best = { v, o: o.it, shared };
+    }
+    if (best) pairs.push(best);
+  }
+  pairs.sort((a, b) => b.shared - a.shared);
+  for (const { v, o } of pairs) {
+    (mergedVideos[o.link] = mergedVideos[o.link] || []).push(v.link);
+    merged.add(v);
+  }
+  console.log(`Merged ${merged.size} videos into ${Object.keys(mergedVideos).length} official transcripts.`);
+}
+
 // Tag every item. We score topics against the FULL text (so the chart counts
 // what each event was about) and separately note hits in the Mayor's own
 // words (for digest quote selection).
@@ -166,6 +218,10 @@ const totals = {};
 COMPILED.forEach((t) => (totals[t.id] = 0));
 
 items.forEach((it, idx) => {
+  if (merged.has(it)) {
+    itemTopics.push([]); // counted once, under its transcript
+    return;
+  }
   const text = it.text || "";
   const ym = (it.iso_date || "").slice(0, 7);
   const scored = [];
@@ -268,7 +324,7 @@ const digest = monthList.map((ym) => {
   }
 
   // Count how many items that month had any Mayor quotes, for the digest line.
-  const itemsThisMonth = items.filter((it) => (it.iso_date || "").slice(0, 7) === ym);
+  const itemsThisMonth = items.filter((it) => !merged.has(it) && (it.iso_date || "").slice(0, 7) === ym);
   return {
     month: ym,
     items: itemsThisMonth.length,
@@ -329,7 +385,7 @@ const wordFreq = {};
 let mayorWordTotal = 0;
 let mayorItemCount = 0;
 for (const it of items) {
-  if (!it.mayor_text) continue;
+  if (!it.mayor_text || merged.has(it)) continue;
   mayorItemCount++;
   const toks = langTokens(it.mayor_text);
   mayorWordTotal += toks.length;
@@ -390,7 +446,7 @@ for (const phrase of PHRASE_CANDIDATES) {
   let exampleUrl = null;
   let exampleTitle = null;
   for (const it of items) {
-    if (!it.mayor_text) continue;
+    if (!it.mayor_text || merged.has(it)) continue;
     const re = phraseRegex(phrase);
     const hits = normFlat(it.mayor_text).match(re);
     if (!hits || !hits.length) continue;
@@ -442,6 +498,7 @@ const out = {
   },
   wordcloud,
   signaturePhrases,
+  mergedVideos,
   list: buildList(),
 };
 

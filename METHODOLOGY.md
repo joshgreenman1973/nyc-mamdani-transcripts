@@ -209,6 +209,25 @@ drains over several runs rather than one; affected videos are retried, never
 dropped. And videos with captions disabled cannot be transcribed at all — they
 stay listed as unaccounted.
 
+<a id="merged-videos"></a>
+### When a video and a transcript record the same event
+
+City Hall often posts a video of an event and, later, an official transcript of
+it. The archive shows these as one entry, the official transcript, with a link to
+the video. They are paired by comparing what was said: a YouTube item is merged
+when it and an nyc.gov transcript are dated within seven days of each other and
+at least half of the four-word sequences in each also appear in the other. Merged
+events count once in every total, theme and word count.
+
+Two kinds of overlap are left as separate entries: a long event video that
+contains one short transcribed speech, because it also holds what other people
+said, and a short clip cut from a longer speech.
+
+Official transcripts tend to leave out small talk and logistics that the
+captions pick up. Once a video is merged, search reads the official transcript
+only, so those asides no longer turn up. The captions remain in
+`data/corpus.json`.
+
 ## Search
 
 There are two search modes, toggled at the top of the page.
