@@ -215,8 +215,10 @@ There are two search modes, toggled at the top of the page.
 
 ### Keyword (default)
 
-- Full-text index built client-side with [MiniSearch](https://github.com/lucaong/minisearch).
-- Query terms are matched against title (boosted &times;3) and body text.
+- The page first shows a small list (titles, dates and opening lines), then loads
+  the full text behind it. A search made before the text arrives waits for it.
+- Query terms are matched against each item's title and full body text, in your
+  browser.
 - Multiple words are combined with AND.
 - Words and quoted phrases match from the start of a word: "rent" finds "rents"
   and "rental" but not "parent" or "different." The month-by-month chart and the
@@ -224,7 +226,9 @@ There are two search modes, toggled at the top of the page.
 - "Childcare," "child care" and "child-care" are treated as one term.
 - Spelling must be right; a misspelled word finds nothing.
 - Results are sorted by date (newest first) by default; toggle to relevance to
-  rank by match strength.
+  rank by match strength, scored with
+  [MiniSearch](https://github.com/lucaong/minisearch) (a match in the title counts
+  three times as much).
 
 ### Plain language (semantic)
 

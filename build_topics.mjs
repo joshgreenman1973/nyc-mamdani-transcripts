@@ -8,7 +8,8 @@
  *
  * Every topic assignment is explainable: an item is tagged with a topic
  * when its text contains one of that topic's listed terms (whole-word,
- * case-insensitive). The full lexicon is published in topics.json and in
+ * case-insensitive). topics.json also carries the small item list the page
+ * shows first (see buildList). The full lexicon is published in topics.json and in
  * METHODOLOGY.md so nothing about the tagging is a black box.
  *
  * Run: node build_topics.mjs
@@ -441,7 +442,32 @@ const out = {
   },
   wordcloud,
   signaturePhrases,
+  list: buildList(),
 };
+
+// The small list the page draws first: everything a result row shows, without
+// the full text. Same order as corpus.json. The page then loads corpus.json
+// behind it for searching and reading. It travels in this file so that the list
+// and its theme tags always come from the same build.
+function buildList() {
+  const SNIPPET = 241; // app.js shows 240 characters; one more signals "…"
+  const KEEP = ["link", "url", "title", "date", "iso_date", "type", "word_count",
+    "source", "reliability", "youtube_url", "caption_source",
+    "posted_iso_date", "date_note"];
+  return {
+    generated_at: corpus.generated_at,
+    total: corpus.total,
+    type_counts: corpus.type_counts,
+    source_counts: corpus.source_counts,
+    items: items.map((it) => {
+      const row = {};
+      for (const k of KEEP) if (it[k] != null && it[k] !== "") row[k] = it[k];
+      row.snip = (it.text || "").slice(0, SNIPPET);
+      if (it.mayor_quotes && it.mayor_quotes.length) row.quote_count = it.mayor_quotes.length;
+      return row;
+    }),
+  };
+}
 
 writeFileSync("data/topics.json", JSON.stringify(out));
 const kb = (Buffer.byteLength(JSON.stringify(out)) / 1024).toFixed(0);

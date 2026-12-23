@@ -119,7 +119,14 @@
   let SPOTLIGHT_COUNT = 0; // # of Mayor + Commissioner Tisch co-appearances
   let BRIEFINGS_COUNT = 0; // # of NYPD crime briefings
   let VIEW = "search"; // "search" | "trends" | "schedule" | "qa"
-  let MS = null;
+  const PAGE_SIZE = 50; // result rows drawn at a time
+  let TEXT_READY = false; // full text (corpus.json) merged into CORPUS.items
+  let TEXT_LOADING = null; // in-flight promise for it
+  let TEXT_WANTED = false; // a search is waiting for it
+  let MS = null; // MiniSearch index, built only when "Relevance" is chosen
+  let MS_LOADING = null;
+  let MS_FAILED = false;
+  let SHOW_MORE = null; // draws the next page of the current results
   let LAST_RESULTS = [];
   let DEBOUNCE_T = null;
   let URL_RESTORING = false; // suppress URL writes while loading params
@@ -137,94 +144,161 @@
   let SEM_SEQ = 0; // guards against out-of-order async results
 
   // ---- boot ----
-  // Cache-bust by the daily-refresh date so the browser re-fetches when a
-  // new corpus is committed. The `generated_at` field changes daily.
-  fetch("data/corpus.json?v=" + new Date().toISOString().slice(0, 10))
-    .then((r) => r.json())
-    .then((data) => {
-      CORPUS = data;
-      $("#meta").textContent =
-        `${data.total} items from ${formatRange(data.items)}. ` +
-        `Last refreshed ${formatGenerated(data.generated_at)}.`;
-      Object.entries(data.type_counts || {}).forEach(([t, n]) => {
-        const el = document.querySelector(`.count[data-count="${t}"]`);
-        if (el) el.textContent = `(${n})`;
-      });
-      // Reliability counts (computed client-side; default missing → official).
-      const relCounts = {};
-      data.items.forEach((i) => {
-        const r = i.reliability || "official";
-        relCounts[r] = (relCounts[r] || 0) + 1;
-      });
-      Object.entries(relCounts).forEach(([r, n]) => {
-        const el = document.querySelector(`.count[data-rcount="${r}"]`);
-        if (el) el.textContent = `(${n})`;
-      });
-      const dates = data.items.map((i) => i.iso_date).filter(Boolean).sort();
-      if (dates.length) {
-        $("#from").min = $("#to").min = dates[0];
-        $("#from").max = $("#to").max = dates[dates.length - 1];
-      }
-      buildIndex();
-      tagCoAppearances();
-      buildTopics();
-      buildSourceFilter();
-      renderScopeCounts();
-      attachHandlers();
-      return fetch("data/topics.json?v=" + new Date().toISOString().slice(0, 10))
-        .then((r) => (r.ok ? r.json() : null))
-        .catch(() => null)
-        .then((t) => {
-          if (t) {
-            THEMES = t;
-            // Attach each item's tagged themes by index for the topic filter.
-            (t.itemTopics || []).forEach((ids, i) => {
-              if (CORPUS.items[i]) CORPUS.items[i]._topics = ids;
-            });
-            buildTrends();
-          }
-          return fetch("data/schedule.json?v=" + new Date().toISOString().slice(0, 10))
-            .then((r) => (r.ok ? r.json() : null))
-            .catch(() => null)
-            .then((s) => {
-              if (s && s.days && s.days.length) {
-                SCHED = s;
-                renderSchedule();
-              }
-              return fetch(CAL_PAGE + "data/transcript-matches.json")
-                .then((r) => (r.ok ? r.json() : null))
-                .catch(() => null)
-                .then((c) => {
-                  if (c && c.items) CAL = c;
-                  restoreFromURL();
-                  applyMode();
-                  applyView();
-                  if (MODE === "semantic") ensureSemantic();
-                  runSearch();
-                });
-            });
-        });
+  // The page starts from the small item list inside topics.json (titles, dates,
+  // opening lines), so results show at once. The full text (corpus.json, more
+  // than 11 MB) loads behind it; searching and reading wait for that if needed.
+  //
+  // Cache-bust by date so the browser re-fetches when a new corpus is committed.
+  const DAY = "?v=" + new Date().toISOString().slice(0, 10);
+  function getJSON(url) {
+    return fetch(url).then((r) => {
+      if (!r.ok) throw new Error(`${url.split("?")[0]} (${r.status})`);
+      return r.json();
+    });
+  }
+
+  const calendarReady = getJSON(CAL_PAGE + "data/transcript-matches.json")
+    .then((c) => { if (c && c.items) CAL = c; })
+    .catch(() => {});
+
+  getJSON("data/schedule.json" + DAY)
+    .then((d) => {
+      if (!d || !d.days || !d.days.length) return;
+      SCHED = d;
+      renderSchedule();
+      $("#view-schedule").classList.remove("hidden");
     })
+    .catch(() => {});
+
+  getJSON("data/topics.json" + DAY)
+    .catch(() => null)
+    .then((t) => {
+      THEMES = t;
+      if (t && t.list) {
+        CORPUS = t.list;
+        tagTopics();
+        return null;
+      }
+      return loadText(); // no list: fall back to loading everything first
+    })
+    // Calendar links are an extra on each row; don't hold the page for them.
+    .then(() => Promise.race([calendarReady, new Promise((r) => setTimeout(r, 1000))]))
+    .then(start)
     .catch((err) => {
       $("#meta").textContent = "Could not load archive: " + err.message;
     });
 
-  // ---- index ----
-  function buildIndex() {
-    MS = new MiniSearch({
-      fields: ["title", "text"],
-      storeFields: ["id"],
-      searchOptions: {
-        boost: { title: 3 },
-        prefix: true,
-        fuzzy: 0.1,
-        combineWith: "AND",
-      },
+  function start() {
+    const items = CORPUS.items;
+    $("#meta").textContent =
+      `${CORPUS.total} items from ${formatRange(items)}. ` +
+      `Last refreshed ${formatGenerated(CORPUS.generated_at)}.`;
+    Object.entries(CORPUS.type_counts || {}).forEach(([t, n]) => {
+      const el = document.querySelector(`.count[data-count="${t}"]`);
+      if (el) el.textContent = `(${n})`;
     });
-    CORPUS.items.forEach((it, idx) => {
-      it._id = idx;
-      MS.add({ id: idx, title: it.title, text: it.text || "" });
+    // Reliability counts (computed client-side; default missing → official).
+    const relCounts = {};
+    items.forEach((i) => {
+      const r = i.reliability || "official";
+      relCounts[r] = (relCounts[r] || 0) + 1;
     });
+    Object.entries(relCounts).forEach(([r, n]) => {
+      const el = document.querySelector(`.count[data-rcount="${r}"]`);
+      if (el) el.textContent = `(${n})`;
+    });
+    const dates = items.map((i) => i.iso_date).filter(Boolean).sort();
+    if (dates.length) {
+      $("#from").min = $("#to").min = dates[0];
+      $("#from").max = $("#to").max = dates[dates.length - 1];
+    }
+    BRIEFINGS_COUNT = items.filter((i) => i.type === "crime_briefing").length;
+    buildTopics();
+    buildSourceFilter();
+    renderScopeCounts();
+    attachHandlers();
+    buildTrends();
+    restoreFromURL();
+    applyMode();
+    applyView();
+    if (MODE === "semantic") ensureSemantic();
+    runSearch();
+    // Let the first results paint before starting the big download.
+    if (VIEW === "search") setTimeout(() => loadText().catch(() => {}), 50);
+  }
+
+  // Attach each item's tagged themes, by index, for the topic filter.
+  function tagTopics() {
+    ((THEMES && THEMES.itemTopics) || []).forEach((ids, i) => {
+      if (CORPUS.items[i]) CORPUS.items[i]._topics = ids;
+    });
+  }
+
+  // Load the full text once and merge it into the rows already on the page.
+  // A failed load is forgotten, so the next search or click tries again.
+  function loadText() {
+    if (TEXT_LOADING) return TEXT_LOADING;
+    TEXT_LOADING = getJSON("data/corpus.json" + DAY)
+      .then((full) => {
+        if (CORPUS) {
+          const rows = new Map(CORPUS.items.map((it) => [it.link, it]));
+          // corpus.json's order is the one the search vectors refer to.
+          full.items = full.items.map((it) =>
+            rows.has(it.link) ? Object.assign(rows.get(it.link), it) : it
+          );
+          CORPUS = full;
+        } else {
+          CORPUS = full;
+          tagTopics();
+        }
+        TEXT_READY = true;
+        tagCoAppearances();
+        renderFeatured();
+        if (TEXT_WANTED) {
+          TEXT_WANTED = false;
+          runSearch();
+        }
+      })
+      .catch((err) => {
+        TEXT_LOADING = null;
+        if (TEXT_WANTED) {
+          TEXT_WANTED = false;
+          $("#summary").textContent =
+            "Could not load the full text to search. Check your connection and try again.";
+        }
+        throw err;
+      });
+    return TEXT_LOADING;
+  }
+
+  // ---- relevance index ----
+  // Which items match is decided in runSearch by reading the text directly.
+  // MiniSearch only scores those matches, so it is fetched and built the first
+  // time someone sorts by relevance, in small steps that keep the page usable.
+  function ensureIndex() {
+    if (MS_LOADING) return;
+    MS_LOADING = new Promise((resolve, reject) => {
+      const el = document.createElement("script");
+      el.src = "https://cdn.jsdelivr.net/npm/minisearch@7.1.0/dist/umd/index.min.js";
+      el.onload = resolve;
+      el.onerror = () => reject(new Error("MiniSearch did not load"));
+      document.head.appendChild(el);
+    })
+      .then(() => {
+        const ms = new MiniSearch({
+          fields: ["title", "text"],
+          searchOptions: {
+            boost: { title: 3 },
+            prefix: true,
+            fuzzy: 0.1,
+            combineWith: "AND",
+          },
+        });
+        const docs = CORPUS.items.map((it, id) => ({ id, title: it.title, text: it.text || "" }));
+        return ms.addAllAsync(docs, { chunkSize: 20 }).then(() => { MS = ms; });
+      })
+      .catch(() => { MS_FAILED = true; })
+      .then(() => runSearch());
   }
 
   // ---- "appeared together" spotlight (Mayor + Police Commissioner Tisch) ----
@@ -272,11 +346,9 @@
   }
   function tagCoAppearances() {
     SPOTLIGHT_COUNT = 0;
-    BRIEFINGS_COUNT = 0;
     CORPUS.items.forEach((it) => {
       it._withTisch = isTischCoAppearance(it);
       if (it._withTisch) SPOTLIGHT_COUNT++;
-      if (it.type === "crime_briefing") BRIEFINGS_COUNT++;
     });
   }
 
@@ -545,7 +617,7 @@
 
   function refreshChipState() {
     const q = $("#q").value;
-    $$(".topic-chip").forEach((chip) => {
+    $$("#topics .topic-chip").forEach((chip) => {
       const topic = chip.dataset.topic;
       const tok = topic.includes(" ") ? `"${topic}"` : topic;
       const re = new RegExp("(^|\\s)" + escapeRegex(tok) + "(\\s|$)", "i");
@@ -560,7 +632,7 @@
       $$(".topic-count[data-topic-count]").forEach((el) => (el.textContent = ""));
       return;
     }
-    const allTopics = $$(".topic-chip");
+    const allTopics = $$("#topics .topic-chip"); // not the Q&A tab's chips
     allTopics.forEach((chip) => {
       const topic = chip.dataset.topic;
       const tok = topic.includes(" ") ? `"${topic}"` : topic;
@@ -610,6 +682,7 @@
     $("#scope-nypd").addEventListener("click", () => applyScope("nypd"));
     $("#scope-admin").addEventListener("click", () => applyScope("admin"));
     $("#share").addEventListener("click", copyShareLink);
+    $("#more").addEventListener("click", () => SHOW_MORE && SHOW_MORE());
     $("#mode-keyword").addEventListener("click", () => setMode("keyword"));
     $("#mode-semantic").addEventListener("click", () => setMode("semantic"));
     $("#view-search").addEventListener("click", () => setView("search"));
@@ -770,6 +843,7 @@
     if (v === VIEW) return;
     VIEW = v;
     applyView();
+    if (v === "search") loadText().catch(() => {});
   }
 
   function applyView() {
@@ -1140,6 +1214,15 @@
 
   function runSearch() {
     const q = $("#q").value.trim();
+    // Browsing works from the small list. Anything that reads what was said has
+    // to wait for the full text; loadText() reruns the search when it arrives.
+    if (!TEXT_READY && (q || $("#mayor-only").checked || FEATURED === "tisch")) {
+      TEXT_WANTED = true;
+      showWaiting("Loading the full text to search…");
+      loadText().catch(() => {});
+      return;
+    }
+    TEXT_WANTED = false;
     // Plain-language mode handles a non-empty query asynchronously. With an
     // empty query there's nothing to rank, so fall through to the shared
     // date-sorted listing below.
@@ -1172,72 +1255,40 @@
         .filter((it) => withinDate(it.iso_date, fromIso, toIso))
         .map((it) => ({ item: it, score: 0, terms: [] }));
     } else {
-      // Use the tokenized version of the query for MiniSearch.
-      const hits = parsed.minisearchQuery
-        ? MS.search(parsed.minisearchQuery)
-        : [];
-      rows = hits
-        .map((h) => ({
-          item: CORPUS.items[h.id],
-          score: h.score,
-          terms: h.terms,
-        }))
-        .filter(({ item }) => itemPasses(item, enabledTypes, mayorOnly))
-        .filter(({ item }) => withinDate(item.iso_date, fromIso, toIso));
-
-      // Every entry in parsed.all must appear (AND semantics), matched from the
-      // start of a word — see termPattern.
-      const allRequirements = parsed.all
+      // Every word and quoted phrase must appear (AND), matched from the start
+      // of a word — see termPattern. "Only the mayor's words" looks only in his.
+      const requirements = parsed.all
         .filter((s) => s.length >= 2)
         .map((s) => new RegExp(termPattern(s), "iu"));
-
-      // Substring/phrase fallback: pull in any docs that contain ALL phrases
-      // and tokens but were missed by the tokenized index (mainly: items
-      // with phrases that don't appear as separate tokens).
-      if (allRequirements.length) {
-        const matchedIds = new Set(rows.map((r) => r.item._id));
-        for (const it of CORPUS.items) {
-          if (matchedIds.has(it._id)) continue;
-          if (!itemPasses(it, enabledTypes, mayorOnly)) continue;
-          if (!withinDate(it.iso_date, fromIso, toIso)) continue;
+      rows = !requirements.length ? [] : CORPUS.items
+        .filter((it) => itemPasses(it, enabledTypes, mayorOnly))
+        .filter((it) => withinDate(it.iso_date, fromIso, toIso))
+        .filter((it) => {
           const hay = mayorOnly
-            ? (it.title + "\n" + (it.mayor_text || ""))
+            ? (it.mayor_text || "")
             : (it.title + "\n" + (it.text || ""));
-          if (allRequirements.every((re) => re.test(hay))) {
-            rows.push({
-              item: it,
-              score: 0.5,
-              terms: parsed.all,
-              substring: true,
-            });
-            matchedIds.add(it._id);
-          }
-        }
-      }
-
-      // Strict requirement check: every doc in rows must contain every
-      // phrase/token (in mayor_text if mayor-only is on, else full text).
-      // This prunes MiniSearch hits that matched some terms but not all
-      // phrases.
-      if (allRequirements.length) {
-        rows = rows.filter(({ item }) => {
-          const hay = mayorOnly
-            ? (item.mayor_text || "")
-            : (item.title + "\n" + (item.text || ""));
-          if (mayorOnly && !hay) return false;
-          return allRequirements.every((re) => re.test(hay));
-        });
-      }
+          return requirements.every((re) => re.test(hay));
+        })
+        .map((it) => ({ item: it, score: 0, terms: [] }));
     }
 
     if (TOPIC_FILTER) rows = rows.filter(({ item }) => topicPasses(item));
     if (FEATURED === "tisch") rows = rows.filter(({ item }) => item._withTisch);
     if (FEATURED === "nypd") rows = rows.filter(({ item }) => item.type === "crime_briefing");
 
-    if (sortMode === "date" || q.length === 0) {
-      rows.sort((a, b) =>
-        (b.item.iso_date || "").localeCompare(a.item.iso_date || "")
-      );
+    // Newest first; "Relevance" then reorders by match strength.
+    rows.sort((a, b) =>
+      (b.item.iso_date || "").localeCompare(a.item.iso_date || "")
+    );
+    if (sortMode === "relevance" && rows.length && q && !MS_FAILED) {
+      if (!MS) {
+        showWaiting("Ranking by relevance…");
+        ensureIndex();
+        return;
+      }
+      const scores = new Map(MS.search(parsed.minisearchQuery).map((h) => [CORPUS.items[h.id], h.score]));
+      rows.forEach((r) => { r.score = scores.get(r.item) || 0; });
+      rows.sort((a, b) => b.score - a.score);
     }
     LAST_RESULTS = rows;
     writeURL({ q, fromIso, toIso, sortMode, mayorOnly, enabledTypes });
@@ -1447,11 +1498,23 @@
   }
 
   // ---- render ----
+  // Clear the results while a search waits on a download.
+  function showWaiting(message) {
+    SHOW_MORE = null;
+    $("#results").innerHTML = "";
+    $("#more").classList.add("hidden");
+    $("#empty").classList.add("hidden");
+    $("#frequency").classList.add("hidden");
+    $("#summary").textContent = message;
+  }
+
   function render(rows, q, mayorOnly, parsed, semantic) {
     const list = $("#results");
     list.innerHTML = "";
     const empty = $("#empty");
     const summary = $("#summary");
+    SHOW_MORE = null;
+    $("#more").classList.add("hidden");
 
     if (rows.length === 0) {
       empty.classList.remove("hidden");
@@ -1487,11 +1550,20 @@
       if (terms.length) re = buildHighlightRe(terms);
     }
 
-    const frag = document.createDocumentFragment();
-    rows.forEach((row, i) => {
-      frag.appendChild(buildRow(row, i, re, mayorOnly));
-    });
-    list.appendChild(frag);
+    let shown = 0;
+    SHOW_MORE = () => {
+      const frag = document.createDocumentFragment();
+      const end = Math.min(shown + PAGE_SIZE, rows.length);
+      for (; shown < end; shown++) {
+        frag.appendChild(buildRow(rows[shown], shown, re, mayorOnly));
+      }
+      list.appendChild(frag);
+      const left = rows.length - shown;
+      const more = $("#more");
+      more.classList.toggle("hidden", left === 0);
+      more.textContent = `Show ${Math.min(PAGE_SIZE, left)} more (${left.toLocaleString()} left)`;
+    };
+    SHOW_MORE();
   }
 
   // Pull the matched passage out of an item's body for the semantic snippet.
@@ -1557,7 +1629,8 @@
       prov.textContent = sourceLabel(src) + (rl ? " · " + rl : "");
       meta.append(prov);
     }
-    if ((item.type === "other" || item.type === "crime_briefing") && item.mayor_quotes && item.mayor_quotes.length) {
+    const quoteCount = item.mayor_quotes ? item.mayor_quotes.length : (item.quote_count || 0);
+    if ((item.type === "other" || item.type === "crime_briefing") && quoteCount) {
       // Only flag "Mamdani quoted" when the search match is actually inside
       // one of the Mamdani quotes — otherwise the press release matched on
       // some third-party quote and the flag would be misleading.
@@ -1570,7 +1643,7 @@
         qm.className = "quote-flag";
         qm.textContent = re
           ? "Mamdani quoted on this"
-          : `${item.mayor_quotes.length} Mamdani quote${item.mayor_quotes.length === 1 ? "" : "s"}`;
+          : `${quoteCount} Mamdani quote${quoteCount === 1 ? "" : "s"}`;
         meta.append(qm);
       }
     }
@@ -1614,7 +1687,7 @@
       });
       snipText = quoteMatch ? `"${quoteMatch}"` : (item.text || "");
     } else {
-      snipText = item.text || "";
+      snipText = item.text || item.snip || "";
     }
     snip.innerHTML = makeSnippet(snipText, re);
     }
@@ -1712,6 +1785,21 @@
     if (existing) {
       existing.remove();
       toggle.textContent = mayorOnly ? "Read mayor's words" : "Read full text";
+      return;
+    }
+    if (!TEXT_READY) {
+      if (toggle.disabled) return; // already waiting
+      toggle.disabled = true;
+      toggle.textContent = "Loading full text…";
+      loadText()
+        .then(() => {
+          toggle.disabled = false;
+          toggleExpand(li, item, re, toggle, mayorOnly);
+        })
+        .catch(() => {
+          toggle.disabled = false;
+          toggle.textContent = "Could not load. Try again";
+        });
       return;
     }
     const div = document.createElement("div");
