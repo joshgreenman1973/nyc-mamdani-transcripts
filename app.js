@@ -570,8 +570,8 @@
         cntEl.textContent = "";
         return;
       }
-      // Count rows that ALSO contain the topic substring.
-      const sub = new RegExp(escapeRegex(topic), "iu");
+      // Count rows that ALSO match the topic, by the same rule as a search.
+      const sub = new RegExp(termPattern(topic), "iu");
       let n = 0;
       for (const { item } of currentRows) {
         const hay = item.title + "\n" + (item.text || "");
@@ -630,9 +630,21 @@
     });
   }
 
+  // Keyword search lists newest first by default; a plain-language question
+  // lists the closest matches first. Either can be overridden under "Sort by".
+  function defaultSort() {
+    return MODE === "semantic" ? "relevance" : "date";
+  }
+
+  function setSort(value) {
+    const radio = document.querySelector(`input[name=sort][value="${value}"]`);
+    if (radio) radio.checked = true;
+  }
+
   function setMode(m) {
     if (m === MODE) return;
     MODE = m;
+    setSort(defaultSort());
     applyMode();
     if (m === "semantic") ensureSemantic(); // warm up the model
     runSearch();
@@ -1014,11 +1026,7 @@
     if (p.has("q")) $("#q").value = p.get("q");
     if (p.has("from")) $("#from").value = p.get("from");
     if (p.has("to")) $("#to").value = p.get("to");
-    if (p.has("sort")) {
-      const s = p.get("sort");
-      const radio = document.querySelector(`input[name=sort][value="${s}"]`);
-      if (radio) radio.checked = true;
-    }
+    setSort(["date", "relevance"].includes(p.get("sort")) ? p.get("sort") : defaultSort());
     if (p.has("mayor_only")) {
       $("#mayor-only").checked = p.get("mayor_only") === "1";
     }
@@ -1052,7 +1060,7 @@
     if (state.q) p.set("q", state.q);
     if (state.fromIso) p.set("from", state.fromIso);
     if (state.toIso) p.set("to", state.toIso);
-    if (state.sortMode && state.sortMode !== "date") p.set("sort", state.sortMode);
+    if (state.sortMode && state.sortMode !== defaultSort()) p.set("sort", state.sortMode);
     if (state.mayorOnly) p.set("mayor_only", "1");
     if (FEATURED === "tisch") p.set("with", "tisch");
     if (FEATURED === "nypd") p.set("show", "nypd-briefings");
@@ -1088,6 +1096,9 @@
       if (phrase) phrases.push(phrase);
       return " ";
     });
+    // "child care" and "childcare" are the same subject, spelled both ways in
+    // the source text, so treat them as one term (see termPattern).
+    stripped = stripped.replace(/(^|\s)child[\s-]+care(?=\s|$)/giu, "$1childcare");
     const tokens = stripped
       .split(/\s+/)
       .map((s) => s.trim())
@@ -1096,10 +1107,35 @@
     // For MiniSearch we still want a token-style query (it doesn't natively
     // support phrase queries). The phrase will be re-checked as a substring
     // after the tokenized search runs.
-    const minisearchQuery = [...phrases.flatMap((p) => p.split(/\s+/)), ...tokens]
-      .filter((s) => s.length >= 2)
-      .join(" ");
+    const words = [...phrases.flatMap((p) => p.split(/\s+/)), ...tokens]
+      .filter((s) => s.length >= 2);
+    const minisearchQuery = words.length
+      ? {
+          combineWith: "AND",
+          queries: words.map((w) =>
+            /^childcare$/i.test(w)
+              ? { combineWith: "OR", queries: [w, { combineWith: "AND", queries: ["child", "care"] }] }
+              : w
+          ),
+        }
+      : null;
     return { phrases, tokens, all, minisearchQuery };
+  }
+
+  // Regex source for one search term (a bare word or a quoted phrase). It
+  // matches from the start of a word, so "rent" finds "rents" and "rental" but
+  // not "parent" or "different" — the same rule as the Press Q&A tab. Only Latin
+  // letters and digits count as a word in progress, so Chinese terms, which are
+  // written without spaces, still match mid-sentence. Search, highlighting and
+  // the topic-chip counts all use this one definition.
+  function termPattern(term) {
+    const body = /^child[\s-]*care$/i.test(term)
+      ? "child[\\s-]*care"
+      : term
+          .split(/\s+/)
+          .map((w) => escapeRegex(w).replace(/['’]/g, "['’]"))
+          .join("\\s+");
+    return "(?<![\\p{Script=Latin}\\p{N}])" + body;
   }
 
   function runSearch() {
@@ -1149,25 +1185,11 @@
         .filter(({ item }) => itemPasses(item, enabledTypes, mayorOnly))
         .filter(({ item }) => withinDate(item.iso_date, fromIso, toIso));
 
-      // Build the substring/phrase regex set. Every entry in parsed.all must
-      // appear (AND semantics). Quoted phrases are matched as substrings; bare
-      // tokens are matched word-bounded so "rent" doesn't pick up "different".
+      // Every entry in parsed.all must appear (AND semantics), matched from the
+      // start of a word — see termPattern.
       const allRequirements = parsed.all
         .filter((s) => s.length >= 2)
-        .map((s) => {
-          if (s.includes(" ")) {
-            // Phrase: collapse internal whitespace, match any whitespace.
-            const pat = s
-              .split(/\s+/)
-              .map(escapeRegex)
-              .join("\\s+");
-            return new RegExp(pat, "iu");
-          }
-          // Token: substring-match if it's <=4 chars (acronyms like ICE,
-          // FHEPS); otherwise allow it inside larger words too (matches
-          // MiniSearch's prefix behavior).
-          return new RegExp(escapeRegex(s), "iu");
-        });
+        .map((s) => new RegExp(termPattern(s), "iu"));
 
       // Substring/phrase fallback: pull in any docs that contain ALL phrases
       // and tokens but were missed by the tokenized index (mainly: items
@@ -1444,7 +1466,9 @@
     const scopeNote = mayorOnly ? " in the mayor's words" : "";
     if (semantic) {
       summary.textContent =
-        `${rows.length} item${rows.length === 1 ? "" : "s"} most related to “${q}”${scopeNote}, ranked by relevance.`;
+        `${rows.length} item${rows.length === 1 ? "" : "s"} most related to “${q}”${scopeNote}, ${
+          $$("input[name=sort]:checked")[0]?.value === "date" ? "newest first" : "ranked by relevance"
+        }.`;
     } else {
       summary.textContent = q
         ? `${rows.length} item${rows.length === 1 ? "" : "s"} matching “${q}”${scopeNote}.`
@@ -1456,12 +1480,7 @@
     let re = null;
     if (parsed && parsed.all && parsed.all.length) {
       const sorted = [...parsed.all].sort((a, b) => b.length - a.length);
-      const alts = sorted.map((s) => {
-        if (s.includes(" ")) {
-          return s.split(/\s+/).map(escapeRegex).join("\\s+");
-        }
-        return escapeRegex(s);
-      });
+      const alts = sorted.map(termPattern);
       re = new RegExp("(" + alts.join("|") + ")", "giu");
     } else if (q) {
       const terms = extractTerms(q, rows);

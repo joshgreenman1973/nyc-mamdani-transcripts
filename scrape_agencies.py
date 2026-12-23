@@ -132,6 +132,29 @@ _LS_FOOTER = re.compile(
 _LS_DATE = re.compile(r"([A-Z][a-z]+ \d{1,2}, 20\d\d)")
 
 
+# A dateline: the date that opens the release, followed by a dash.
+_LS_DATELINE = re.compile(_LS_DATE.pattern + r"\s*[—–-]")
+
+
+def _release_date(text: str):
+    """Match for the release's own date.
+
+    The first date on the page is not always it: a sidebar can come first (an
+    enrollment deadline of January 31, 2027 on a November 2026 Health release,
+    a festival date on a MOME one). Prefer a dateline, then the first date that
+    is not in the future.
+    """
+    today = time.strftime("%Y-%m-%d")
+    for rx in (_LS_DATELINE, _LS_DATE):
+        for m in rx.finditer(text):
+            iso = scrape.to_iso(m.group(1))
+            if iso and iso <= today:
+                # Out-of-scope release: stop here rather than fall through to a
+                # later date it merely mentions.
+                return m if iso >= FROM_ISO else None
+    return None
+
+
 def parse_release_ls(url: str, htmltext: str, source: str) -> dict | None:
     import html as _html
     m = re.search(r'<div[^>]*class="[^"]*ls-col-body[^"]*"', htmltext, re.I)
@@ -146,12 +169,12 @@ def parse_release_ls(url: str, htmltext: str, source: str) -> dict | None:
     title = _html.unescape(re.sub("<[^>]+>", "", tt.group(1))).strip() if tt else ""
     title = re.sub(r"\s*[|–-]\s*(City of New York|[A-Z][A-Za-z&'.\s]{1,40})$", "", title).strip()
 
-    dm = _LS_DATE.search(text)
-    date = dm.group(1) if dm else ""
-    iso = scrape.to_iso(date)
-    if not iso or iso < FROM_ISO:
+    dm = _release_date(text)
+    if not dm:
         return None
-    start = text.find(date)
+    date = dm.group(1)
+    iso = scrape.to_iso(date)
+    start = dm.start()
     fm = _LS_FOOTER.search(text, start + len(date))
     body = text[start:(fm.start() if fm else len(text))].strip()
     body = re.sub(r"^[A-Z][a-z]+ \d{1,2}, 20\d\d\s*[—–-]?\s*", "", body).strip()
@@ -356,6 +379,10 @@ def main() -> int:
             break
         ad, probes = crawl_html_agency(ag, items, have, probes, BUDGET)
         added += ad
+
+    labelled = sn.label_crime_briefings(items)
+    if labelled:
+        print(f"  [nypd] labelled {labelled} release(s) as crime briefings.")
 
     # Always persist advanced state (so re-crawls resume) and recompute counts.
     data["agency_state"] = state

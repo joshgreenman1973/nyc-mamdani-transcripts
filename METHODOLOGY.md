@@ -69,9 +69,10 @@ reliability.
   body text are otherwise unchanged. Scope is **crime-statistics briefings only** —
   gun-removal, strategy and other public-safety announcements are not included.
   The newsroom listing is a session-gated JavaScript widget that can't be fetched
-  headless, so briefing URLs are seeded by hand in `nypd_sources.json` (same
-  pattern as the curated seeds below); add the next month's release there and it
-  is ingested on the next refresh. Any genuine mayor quote inside a release is
+  headless, so releases are found by walking the department's release numbers (see
+  City agencies, below). A release is labeled a crime briefing if it carries the
+  crime-category table, or if its headline begins "NYPD announces" and its opening
+  gives the citywide major-crime figure. Any genuine mayor quote inside a release is
   still extracted, so it surfaces under "Only the mayor's words." These are
   keyword-searchable and topic-tagged but kept out of the plain-language
   (semantic) index. They are also **excluded from the "Mayor &amp;
@@ -97,7 +98,8 @@ reliability.
     template (`ls-col-body`). For these the crawler scrapes the agency's
     press-release **index page** for release links and parses each; the article
     body, which has no clean wrapper there, is bounded by the dateline and the
-    page footer, and the headline is taken from the page `<title>`.
+    page footer; the release is dated by its dateline, or failing that by the
+    first date on the page that is not in the future; and the headline is taken from the page `<title>`.
   - **Legacy /html:** a few agencies (notably DOT) are on an older static
     `/html/.../pr2026/*.shtml` site with different markup again. The crawler
     scrapes their static press-release index for links and parses the
@@ -216,8 +218,11 @@ There are two search modes, toggled at the top of the page.
 - Full-text index built client-side with [MiniSearch](https://github.com/lucaong/minisearch).
 - Query terms are matched against title (boosted &times;3) and body text.
 - Multiple words are combined with AND.
-- Prefix matching is on (e.g. "rent" matches "rental", "renting").
-- Fuzzy matching tolerates one-character typos on longer terms.
+- Words and quoted phrases match from the start of a word: "rent" finds "rents"
+  and "rental" but not "parent" or "different." The month-by-month chart and the
+  topic-button counts follow the same rule.
+- "Childcare," "child care" and "child-care" are treated as one term.
+- Spelling must be right; a misspelled word finds nothing.
 - Results are sorted by date (newest first) by default; toggle to relevance to
   rank by match strength.
 
@@ -244,7 +249,8 @@ surface relevant remarks even when they never use those words.
   no server, no external search API and no cost &mdash; the same reason the
   archive can stay a free, static page.
 - The type, date and "only the mayor's words" filters still apply. Results below
-  a minimum similarity are dropped, and the top 50 are shown, ranked by relevance.
+  a minimum similarity are dropped, and the top 50 are shown, closest match first; "Sort by" can switch them to
+  newest first.
 - Limitation: semantic relevance is approximate. It is good at finding passages
   that are *about* a topic, but for exact phrases or names, keyword mode is more
   precise.

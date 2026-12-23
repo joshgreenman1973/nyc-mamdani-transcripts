@@ -19,7 +19,9 @@ So this scraper ingests those press releases, clearly labelled as what they are:
 The newsroom listing is a JavaScript widget backed by a session-gated service
 that can't be fetched headless, so — exactly like scrape_external.py's handling
 of bot-gated C-SPAN — the briefing URLs are seeded from a human-editable file,
-`nypd_sources.json`. Add next month's release there as it's published.
+`nypd_sources.json`. That is now only a backstop: scrape_agencies.py finds every
+NYPD release by its number, and label_crime_briefings() below picks out the
+briefings, so new months need no hand entry.
 
 Items are appended to the END of the corpus item list and are deliberately left
 out of the semantic-search embeddings (see build_embeddings.mjs); appending
@@ -222,6 +224,38 @@ def _extract_tisch_quotes(text: str) -> list[str]:
                 seen.add(q)
                 out.append(q)
     return out
+
+
+def is_crime_briefing(item: dict) -> bool:
+    """True for an NYPD release that is a monthly / quarterly / year-end
+    crime-statistics briefing.
+
+    Two signs, either is enough: the release carries the crime-category table
+    (a "Murder | ..." row), or the department itself "announces" results and the
+    opening gives the citywide major-crime figure (the December 3, 2026 release
+    has no table). Gun-removal, strategy and staffing announcements are headed
+    "Commissioner Tisch announces ..." and match neither.
+    """
+    if item.get("source") != "nypd":
+        return False
+    text = item.get("text") or ""
+    if re.search(r"^Murder\s*\|", text, re.M):
+        return True
+    return (item.get("title", "").lower().startswith("nypd announces")
+            and "major crime" in text[:3000].lower())
+
+
+def label_crime_briefings(items: list[dict]) -> int:
+    """Label briefings that arrived through the agency crawler. The seed file
+    was hand-kept and stopped at May 2026, so every later briefing was filed as
+    an ordinary agency release. Labels in place; array order is untouched."""
+    n = 0
+    for it in items:
+        if it.get("type") == "agency_release" and is_crime_briefing(it):
+            it["type"] = "crime_briefing"
+            it["commissioner_quotes"] = _extract_tisch_quotes(it.get("text") or "")
+            n += 1
+    return n
 
 
 def main() -> int:
