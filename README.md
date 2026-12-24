@@ -26,7 +26,7 @@ crawled.
 - `build_qa.py` + `qa.js` &mdash; the Press Q&A tab: every question put to the mayor at an officially transcribed event, paired with his answer (`data/qa.json`).
 - `.github/workflows/refresh.yml` &mdash; re-runs the scrapers and commits new items. Started twice a day by `refresh-clock-a.yml` and `refresh-clock-b.yml` (see `scripts/refresh_clock.py`).
 - `METHODOLOGY.md` &mdash; data sources, classification rules, limitations.
-- `visits.js`, `data/visits.json`, `data/visits_map.json`: the “Where he’s been” map. Built by hand with `visits/build_visits.py` and `visits/build_map.py`; not part of the automatic refresh.
+- `visits.js`, `data/visits.json`, `data/visits_map.json`: the “Where he’s been” map. Built with `visits/build_visits.py` and `visits/build_map.py`. New stops come from the press schedule emails through `visits/update.py`, run by a scheduled Claude task on Josh’s Mac, not by the twice-daily refresh.
 
 ## Running locally
 

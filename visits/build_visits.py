@@ -5,7 +5,7 @@ Two inputs:
   1. The mayor's own calendar, March-June 2026, released under the Freedom of Information Law
      and geocoded for joshgreenman1973.github.io/experiments/mamdani-schedules/. Pass that
      project's folder as the first argument.
-  2. visits/stops.json: a hand-checked list for the other months, from the press office's daily
+  2. visits/stops.json: the checked list for the other months (visits/update.py adds to it), from the press office's daily
      schedule ("adv") or from a transcript or release that names the place ("txt", with a quote).
 
 Run from the repo root:  python3 visits/build_visits.py ~/Experiments/mamdani-schedules
@@ -22,7 +22,10 @@ MATCH = json.load(open(CAL / "data/transcript-matches.json"))["items"]
 CORPUS = json.load(open("data/corpus.json"))["items"]
 BYURL = {i["url"]: i for i in CORPUS}
 STOPS = json.load(open("visits/stops.json"))
-UNPLACED = 100  # announced in-person events outside March-June with no usable address (counted by hand, rounded)
+CHECKED = json.load(open("visits/checked.json"))
+# Announced in-person events with no usable address: about 100 through Dec. 23, 2026 (counted by hand,
+# outside March-June), plus those the updater has logged since. Rounded to the nearest 10.
+UNPLACED = round((76 + len(CHECKED["unplaced"])) / 5) * 5  # announced in-person events with no location found, July-December and January-February
 
 # Calendar entries that are staff prep or a hold, not a stop of their own.
 SKIP = re.compile(r"^(HOLD|Pre-Meet|Prep for|\[TEAMS\]|On Topic|Off Topic|LGA Briefing|Run Through|New Media Block|Mayor/CD)", re.I)
@@ -85,6 +88,17 @@ NAMES = {  # calendar and press schedule spell the same places differently
 
 FIX = {"Herbert Von King Park": (-73.94676, 40.68922)}  # the calendar project had this in the wrong place
 
+# Rough town centers, for the distance and direction shown beside the map.
+AWAY = {"Albany": (-73.7562, 42.6526), "White House, Washington": (-77.0365, 38.8977), "Harrison, N.J.": (-74.1502, 40.7368),
+        "East Rutherford, N.J.": (-74.0745, 40.8135), "San Juan, Puerto Rico": (-66.1057, 18.4655), "Pleasantville, N.Y.": (-73.7926, 41.1329),
+        "Marlboro Township, N.J.": (-74.2463, 40.3153)}
+def away(lon, lat):
+    """Miles and compass bearing from City Hall."""
+    a1, o1, a2, o2 = map(math.radians, (40.71274, -74.00602, lat, lon)); d = o2 - o1
+    mi = 3958.8 * math.acos(math.sin(a1) * math.sin(a2) + math.cos(a1) * math.cos(a2) * math.cos(d))
+    turn = math.degrees(math.atan2(math.sin(d) * math.cos(a2), math.cos(a1) * math.sin(a2) - math.sin(a1) * math.cos(a2) * math.cos(d))) % 360
+    return {"mi": round(mi) if mi < 100 else int(round(mi / 5) * 5) if mi < 1000 else int(round(mi / 100) * 100), "dir": round(turn)}
+
 rows, skipped = [], []
 for d in S["days"]:
     link = {}
@@ -111,7 +125,8 @@ for d in S["days"]:
                          s="cal", b=p["b"], l=d["pdf"], u=link.get((e["s"], e["t"])), ap=False))
 for r in STOPS:
     rows.append(dict(d=r["date"], m=r["min"], t=r["title"], n=r["place"], a=r["address"], x=r["lon"], y=r["lat"],
-                     s=r["source"], l=None, u=r.get("url"), ap=r.get("approx", False)))
+                     s=r["source"], l=None, u=r.get("url"), ap=r.get("approx", False), w=r.get("web")))
+    if r.get("center"): AWAY.setdefault(r["place"], r["center"])  # an out-of-town stop added by visits/update.py
 rows.sort(key=lambda r: (r["d"], r["m"] if r["m"] is not None else 1500))
 
 # Neighborhood and borough come from the point itself, not from anyone's label.
@@ -159,23 +174,26 @@ for r, i in zip(rows, where):
         if r["t"] not in last["t"]: last["t"].append(r["t"])
         if r["u"] and "x" not in last: last["u"] = r["u"]
         continue
-    visits.append(dict(d=r["d"], m=r["m"], p=i, t=[r["t"]], s=r["s"], l=r["l"], u=r["u"]))
+    visits.append(dict(d=r["d"], m=r["m"], p=i, t=[r["t"]], s=r["s"], l=r["l"], u=r["u"], w=r.get("w") and {"u": r["w"]["url"], "n": r["w"]["outlet"]}))
 for v in visits:
     u = v.pop("u")
-    if u:
+    if u in BYURL:
         it = BYURL[u]
         v["x"] = {"u": u, "t": it["title"], "k": "Video" if "youtu" in u else "Transcript" if re.search("transcript|remarks", it["title"], re.I) else "Release"}
-    for k in ("l", "m"):
+    for k in ("l", "m", "w"):
         if v[k] is None: del v[k]
 seen = Counter()
 for p in places:
     s = re.sub(r"[^a-z0-9]+", "-", p["n"].lower()).strip("-"); seen[s] += 1
     p["id"] = s if seen[s] == 1 else f"{s}-{seen[s]}"
     p["a"] = " ".join(dict.fromkeys([p["a"] or "", *p.pop("alts")])).strip()
-    if p["x"] is None: del p["x"], p["y"]
+    if p["x"] is None:
+        del p["x"], p["y"]
+        if p["n"] not in AWAY: raise SystemExit(f"{p['n']} is outside the city; give its rough center")
+        p["away"] = away(*AWAY[p["n"]])
     else: p["x"], p["y"] = round(p["x"], 5), round(p["y"], 5)
     if not p["ap"]: del p["ap"]
-out = {"from": visits[0]["d"], "to": visits[-1]["d"], "coverage": {"unplaced": UNPLACED}, "places": places, "visits": visits}
+out = {"from": visits[0]["d"], "to": visits[-1]["d"], "coverage": {"unplaced": UNPLACED, "through": CHECKED["through"]}, "places": places, "visits": visits}
 json.dump(out, open("data/visits.json", "w"), ensure_ascii=False, separators=(",", ":"))
 print(len(rows), "entries ->", len(visits), "stops at", len(places), "places; skipped", len(skipped), skipped)
 print(Counter(v["s"] for v in visits), "with transcript:", sum("x" in v for v in visits))

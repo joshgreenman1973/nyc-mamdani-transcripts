@@ -22,12 +22,15 @@
   let SHOWN = LIST_PAGE;
   let VIEWBOX = null;  // {x, y, w} of the map window
   let DOTS = [];       // place index -> circle
+  let HEAT = false;    // heat map instead of dots
+  let AWAY = [];       // places outside the city, in the order he first went
+  let PEAK = null;     // the hottest spot for the current search, so colors keep their meaning while playing
   let PENDING = null;  // a visit to show once loaded
 
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const fold = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’‘']/g, "").replace(/[^a-z0-9$]+/g, " ").trim();
   const utc = (iso) => Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)) / 864e5;
-  const nice = (day) => { const d = new Date(day * 864e5); return `${MON[d.getUTCMonth()]} ${d.getUTCDate()}`; };
+  const nice = (day) => { const d = new Date(day * 864e5); return `${MON[d.getUTCMonth()]} ${d.getUTCDate()}` + (D && D.from.slice(0, 4) !== D.to.slice(0, 4) ? `, ${d.getUTCFullYear()}` : ""); };
   const clock = (m) => {
     if (m == null) return "";
     const h = Math.floor(m / 60) % 24, mm = m % 60;
@@ -62,6 +65,7 @@
         });
         DAY = LAST = utc(d.to);
         coverage();
+        drawAway();
         drawMap();
         attach();
         const p = new URLSearchParams(location.search);
@@ -70,7 +74,9 @@
           BORO = [...BOROS, "away"].includes(p.get("boro")) ? p.get("boro") : null;
           const k = D.places.findIndex((x) => x.id === p.get("place"));
           PLACE = k >= 0 ? k : null;
+          HEAT = p.get("map") === "heat";
         }
+        setMode();
         run();
         showPending();
       })
@@ -85,8 +91,9 @@
     const c = D.coverage;
     $("#pl-coverage").innerHTML =
       `<strong>${plural(V.length, "stop")}</strong> at <strong>${plural(D.places.length, "place")}</strong>, ` +
-      `${nice(utc(D.from))} to ${nice(LAST)}, 2026. March through June is the fullest stretch, from the mayor’s own calendar. ` +
-      `Other months rely on press schedules and transcripts, and about ${c.unplaced} in-person events announced in those months gave no usable address, so they are not shown.`;
+      `${nice(utc(D.from))} to ${nice(LAST)}${D.from.slice(0, 4) === D.to.slice(0, 4) ? ", " + D.to.slice(0, 4) : ""}. March through June 2026 is the fullest stretch, from the mayor’s own calendar. ` +
+      `Other months rely on press schedules and transcripts, and about ${c.unplaced} in-person events announced in those months gave no usable address, so they are not shown.` +
+      (c.through ? ` Press schedules checked through ${nice(utc(c.through))}.` : "");
   }
 
   // ---- map ----
@@ -165,17 +172,117 @@
       c.classList.toggle("on", !!n[i]);
       c.classList.toggle("sel", i === PLACE);
     });
+    sizeAway(n);
+    drawHeat(n);
   }
 
   function ring(v) {
     const c = DOTS[v.p];
-    if (!c || STILL) return;
+    if (STILL) return;
+    if (!c) {
+      const b = $(`#pl-away button[data-p="${v.p}"]`);
+      if (b) b.animate([{ background: "#ffd23f", color: "#111311" }, { background: "transparent", color: "#f2f3ef" }], { duration: 1600, easing: "ease-out" });
+      return;
+    }
     const r = el("circle", { cx: c.getAttribute("cx"), cy: c.getAttribute("cy"), r: 5 * unit() });
     const a = r.animate(
       [{ r: `${5 * unit()}px`, opacity: 0.95 }, { r: `${30 * unit()}px`, opacity: 0 }],
       { duration: 1100, easing: "cubic-bezier(.15,.6,.3,1)" });
     a.onfinish = () => r.remove();
     $("#pl-map .pl-rings").append(r);
+  }
+
+  // ---- places outside the city, listed beside the map with distance and direction ----
+  function drawAway() {
+    AWAY = [...new Set(V.filter((v) => v.place.x == null).map((v) => v.p))];
+    $("#pl-away").innerHTML = `<span class="pl-away-h">Outside the city</span>` + AWAY.map((i) => {
+      const p = D.places[i], a = p.away;
+      return `<button type="button" data-p="${i}"><i></i><span>${esc(p.n.replace("White House, Washington", "Washington, D.C."))}</span> ` +
+        `<small><b style="transform:rotate(${a.dir}deg)" aria-hidden="true">↑</b> ${a.mi.toLocaleString()} mi.</small></button>`;
+    }).join("");
+  }
+  function sizeAway(n) {
+    $$("#pl-away button").forEach((b) => {
+      const i = +b.dataset.p;
+      b.classList.toggle("on", !!n[i]);
+      b.disabled = !n[i];
+      b.classList.toggle("sel", i === PLACE);
+      $("i", b).style.setProperty("--d", 9 + 4 * Math.sqrt(Math.max(0, n[i] - 1)) + "px");
+      b.title = n[i] ? plural(n[i], "stop") : "";
+    });
+    $("#pl-away").classList.toggle("zoomed", VIEWBOX.w < M.w);
+  }
+
+  // ---- heat map ----
+  // Each stop spreads a soft bump over the streets around it, about half a mile wide at full
+  // view and tighter when zoomed in. Color runs from few stops to many.
+  const RAMP = [[0, 60, 24, 14, 0], [0.06, 96, 34, 20, 150], [0.25, 190, 62, 36, 215], [0.5, 255, 106, 69, 235], [0.75, 255, 210, 63, 245], [1, 255, 250, 225, 255]];
+  function heat(t) {
+    for (let i = 1; i < RAMP.length; i++) if (t <= RAMP[i][0]) {
+      const a = RAMP[i - 1], b = RAMP[i], k = (t - a[0]) / (b[0] - a[0]);
+      return [1, 2, 3, 4].map((j) => a[j] + (b[j] - a[j]) * k);
+    }
+    return RAMP[RAMP.length - 1].slice(1);
+  }
+  let LUT = null, LAND = null;
+  function drawHeat(n) {
+    const cv = $("#pl-heat");
+    if (!HEAT) return;
+    const W = 220, H = Math.round(W * M.h / M.w), cell = VIEWBOX.w / W;
+    const sig = 13 * Math.sqrt(VIEWBOX.w / M.w), two = 2 * sig * sig, reach = sig * 3;
+    const pts = DOTS.map((c, i) => (c ? [+c.getAttribute("cx"), +c.getAttribute("cy"), n[i]] : null)).filter((p) => p && p[2]);
+    if (!PEAK || PEAK.hits !== HITS || PEAK.sig !== sig) {
+      const all = new Map();
+      HITS.forEach((v) => { if (DOTS[v.p]) all.set(v.p, (all.get(v.p) || 0) + 1); });
+      const q = [...all].map(([i, k]) => [+DOTS[i].getAttribute("cx"), +DOTS[i].getAttribute("cy"), k]);
+      const top = Math.max(1, ...q.map(([x, y]) => q.reduce((s, [a, b, k]) => s + k * Math.exp(-((a - x) ** 2 + (b - y) ** 2) / two), 0)));
+      PEAK = { hits: HITS, sig, top: Math.max(3, top) };
+    }
+    const f = new Float32Array(W * H);
+    pts.forEach(([x, y, k]) => {
+      const cx = (x - VIEWBOX.x) / cell, cy = (y - VIEWBOX.y) / cell, r = reach / cell;
+      for (let j = Math.max(0, Math.floor(cy - r)); j <= Math.min(H - 1, Math.ceil(cy + r)); j++)
+        for (let i = Math.max(0, Math.floor(cx - r)); i <= Math.min(W - 1, Math.ceil(cx + r)); i++)
+          f[j * W + i] += k * Math.exp(-(((i + 0.5 - cx) * cell) ** 2 + ((j + 0.5 - cy) * cell) ** 2) / two);
+    });
+    if (!LUT) LUT = Array.from({ length: 256 }, (_, i) => heat(i / 255));
+    const small = document.createElement("canvas");
+    small.width = W; small.height = H;
+    const sc = small.getContext("2d"), im = sc.createImageData(W, H);
+    for (let i = 0; i < f.length; i++) {
+      // Compressed a little, so quieter neighborhoods stay visible beside Manhattan.
+      const c = LUT[Math.min(255, Math.round(255 * (f[i] / PEAK.top) ** 0.68))];
+      im.data.set(c, i * 4);
+    }
+    sc.putImageData(im, 0, 0);
+    const px2 = Math.round(cv.clientWidth * Math.min(2, devicePixelRatio || 1)), k = px2 / VIEWBOX.w;
+    if (cv.width !== px2) { cv.width = px2; cv.height = Math.round(px2 * M.h / M.w); }
+    const g = cv.getContext("2d");
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.globalCompositeOperation = "source-over";
+    g.clearRect(0, 0, cv.width, cv.height);
+    g.imageSmoothingQuality = "high";
+    g.drawImage(small, 0, 0, cv.width, cv.height);
+    if (!LAND) { LAND = new Path2D(); M.areas.forEach((a) => LAND.addPath(new Path2D(a.d))); }
+    g.globalCompositeOperation = "destination-in"; // keep the color on land
+    g.setTransform(k, 0, 0, k, -VIEWBOX.x * k, -VIEWBOX.y * k);
+    g.fill(LAND);
+    // The canvas covers the map, so repeat the markers that must stay visible.
+    g.globalCompositeOperation = "source-over";
+    const u = unit();
+    g.lineWidth = u; g.strokeStyle = "#111311"; g.fillStyle = "#f2f3ef";
+    $$("#pl-map .pl-home rect").forEach((r) => { const a = 9 * u, q = [r.dataset.x - a / 2, r.dataset.y - a / 2, a, a]; g.fillRect(...q); g.strokeRect(...q); });
+    const c = PLACE != null && n[PLACE] ? DOTS[PLACE] : null;
+    if (c) {
+      g.beginPath(); g.arc(+c.getAttribute("cx"), +c.getAttribute("cy"), +c.getAttribute("r"), 0, 7);
+      g.fillStyle = "#5b86ff"; g.strokeStyle = "#f2f3ef"; g.fill(); g.stroke();
+    }
+  }
+  function setMode() {
+    $("#pl-heat").classList.toggle("hidden", !HEAT);
+    $(".pl-mapside").classList.toggle("heat", HEAT);
+    $$("#pl-modes button").forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.m === "heat") === HEAT)));
+    sizeDots();
   }
 
   // ---- timeline ----
@@ -204,8 +311,9 @@
     if (PLAYING) return pause();
     const start = HITS.length ? HITS[0].day : utc(D.from);
     if (DAY >= LAST) { DAY = Math.max(utc(D.from), start) - 1; }
-    PLACE = null;
     PLAYING = true;
+    hold(true);
+    PLACE = null;
     label();
     setDay(DAY);
     renderList();
@@ -228,9 +336,16 @@
     cancelAnimationFrame(RAF);
     label();
     renderList();
+    hold(false);
+  }
+  // The list shrinks and grows while the timeline plays. Freeze the height of the whole
+  // block so the page never gets shorter and pulls the map up or down with it.
+  function hold(on) {
+    const g = $(".pl-grid");
+    g.style.minHeight = on ? g.offsetHeight + "px" : "";
   }
   function label() {
-    $("#pl-play").textContent = PLAYING ? "Pause" : "Play the year";
+    $("#pl-play").textContent = PLAYING ? "Pause" : D.from.slice(0, 4) === D.to.slice(0, 4) ? "Play the year" : "Play it all";
     $("#pl-summary").setAttribute("aria-live", PLAYING ? "off" : "polite");
   }
 
@@ -258,6 +373,7 @@
     if ($("#pl-q").value.trim()) p.set("pq", $("#pl-q").value.trim());
     if (BORO) p.set("boro", BORO);
     if (PLACE != null) p.set("place", D.places[PLACE].id);
+    if (HEAT) p.set("map", "heat");
     history.replaceState(null, "", "?" + p);
   }
 
@@ -287,6 +403,7 @@
     const where = [p.h, p.b && p.b !== p.h ? p.b : ""].filter(Boolean).join(", ");
     const links = [];
     if (v.x) links.push(`<a href="${esc(v.x.u)}" target="_blank" rel="noopener">${esc(v.x.k)} ↗</a>`);
+    if (v.w) links.push(`Location: <a href="${esc(v.w.u)}" target="_blank" rel="noopener">${esc(v.w.n)} ↗</a>`);
     if (v.l) links.push(`<a href="${esc(v.l)}" target="_blank" rel="noopener">Calendar page ↗</a>`);
     return `<li data-p="${v.p}"><span class="pl-when">${nice(v.day)}${v.m == null ? "" : `<br>${v.e ? "by " : ""}${clock(v.m)}`}</span>` +
       `<span class="pl-what"><button type="button" class="pl-place" data-p="${v.p}">${esc(p.n)}</button>` +
@@ -300,6 +417,7 @@
     PLACE = i;
     SHOWN = LIST_PAGE;
     sizeDots();
+    if (i != null && !DOTS[i]) ring({ p: i });
     if (i != null && !keepView && DOTS[i]) {
       const c = DOTS[i], x = +c.getAttribute("cx"), y = +c.getAttribute("cy");
       const h = VIEWBOX.w * M.h / M.w;
@@ -309,6 +427,7 @@
       c.parentNode.append(c);
       ring({ p: i });
     }
+    if (HEAT) sizeDots();
     renderList();
     writeURL();
   }
@@ -345,6 +464,11 @@
       BORO = b.dataset.b && b.dataset.b !== BORO ? b.dataset.b : null;
       run();
     });
+    $("#pl-modes").addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (b) { HEAT = b.dataset.m === "heat"; setMode(); writeURL(); }
+    });
+    $("#pl-away").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { const i = +b.dataset.p; pick(i === PLACE ? null : i); } });
     $("#pl-play").addEventListener("click", play);
     $("#pl-speed").addEventListener("click", (e) => {
       SPEED = SPEED === 1 ? 2 : SPEED === 2 ? 0.5 : 1;

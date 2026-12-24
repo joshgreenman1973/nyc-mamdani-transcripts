@@ -26,7 +26,7 @@ const TAXONOMY = [
   {
     id: "housing",
     label: "Housing & rent",
-    color: "#E8541E", // orange
+    color: "#ff6a45", // orange
     terms: ["rent", "rent freeze", "rent-stabilized", "rent stabilized", "housing",
       "affordable housing", "NYCHA", "public housing", "CityFHEPS", "FHEPS",
       "eviction", "evicted", "landlord", "tenant", "tenants", "Section 8",
@@ -35,7 +35,7 @@ const TAXONOMY = [
   {
     id: "transit",
     label: "Transit & buses",
-    color: "#13315C",
+    color: "#5b86ff",
     terms: ["subway", "subways", "bus", "buses", "free buses", "fare", "fares",
       "MTA", "transit", "congestion pricing", "straphangers", "commute",
       "commuters"],
@@ -43,7 +43,7 @@ const TAXONOMY = [
   {
     id: "safety",
     label: "Public safety",
-    color: "#C0392B",
+    color: "#ff6fae",
     terms: ["police", "NYPD", "officers", "crime", "shooting", "shootings",
       "gun", "guns", "public safety", "precinct", "violence", "violent",
       "homicide", "subway safety", "police commissioner"],
@@ -51,7 +51,7 @@ const TAXONOMY = [
   {
     id: "immigration",
     label: "Immigration",
-    color: "#6FBF3B",
+    color: "#a5e05a",
     terms: ["ICE", "immigrant", "immigrants", "immigration", "deportation",
       "deport", "deported", "asylum", "sanctuary", "migrant", "migrants",
       "undocumented"],
@@ -59,7 +59,7 @@ const TAXONOMY = [
   {
     id: "childcare",
     label: "Child care & schools",
-    color: "#7B4FA3",
+    color: "#b79bff",
     terms: ["child care", "childcare", "universal childcare", "day care",
       "daycare", "pre-K", "3-K", "schools", "public schools", "students",
       "teachers", "CUNY", "education", "DOE", "Department of Education"],
@@ -67,7 +67,7 @@ const TAXONOMY = [
   {
     id: "affordability",
     label: "Cost of living",
-    color: "#E6A700",
+    color: "#ffd23f",
     terms: ["affordability", "affordable", "cost of living", "groceries",
       "grocery", "city-owned grocery", "prices", "working-class",
       "working class", "minimum wage", "living wage", "wages",
@@ -76,7 +76,7 @@ const TAXONOMY = [
   {
     id: "labor",
     label: "Jobs & labor",
-    color: "#2E8B57",
+    color: "#2fbf7f",
     terms: ["union", "unions", "labor", "workers", "worker", "prevailing wage",
       "jobs", "hiring", "apprenticeship", "collective bargaining",
       "DC 37", "unionized"],
@@ -84,7 +84,7 @@ const TAXONOMY = [
   {
     id: "health",
     label: "Health & food",
-    color: "#17A2B8",
+    color: "#3cc8d8",
     terms: ["health", "hospital", "hospitals", "mental health", "Medicaid",
       "Medicare", "SNAP", "food assistance", "food stamps", "public health",
       "health care", "healthcare", "overdose"],
@@ -92,7 +92,7 @@ const TAXONOMY = [
   {
     id: "federal",
     label: "Federal & Trump",
-    color: "#6D213C",
+    color: "#d4628f",
     terms: ["Trump", "federal government", "Washington", "White House",
       "the administration", "federal funding", "federal cuts", "DOJ",
       "Department of Justice", "tariffs", "Congress"],
@@ -100,7 +100,7 @@ const TAXONOMY = [
   {
     id: "albany",
     label: "Albany & the state",
-    color: "#3F6CB0",
+    color: "#a9c8ff",
     terms: ["Albany", "Hochul", "Governor", "state legislature",
       "New York State", "state budget", "state lawmakers", "the legislature",
       "assembly", "state senate"],
@@ -108,7 +108,7 @@ const TAXONOMY = [
   {
     id: "budget",
     label: "Budget & taxes",
-    color: "#8A8D91",
+    color: "#a2a8a1",
     terms: ["budget", "taxes", "tax", "revenue", "fiscal", "deficit",
       "millionaire", "millionaires", "spending", "comptroller",
       "tax the rich"],
@@ -116,7 +116,7 @@ const TAXONOMY = [
   {
     id: "climate",
     label: "Climate & environment",
-    color: "#A9772E",
+    color: "#c98d4e",
     terms: ["climate", "environment", "emissions", "clean energy",
       "renewable", "extreme heat", "flooding", "resilience", "green",
       "solar", "Local Law 97"],

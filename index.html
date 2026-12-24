@@ -6,30 +6,33 @@
   <title>Mamdani administration transcript &amp; press release search</title>
   <meta name="description" content="Searchable archive of the Mamdani administration on the record: every speech, press conference, prepared remark and statement from Mayor Zohran Mamdani, plus the press releases of New York City's agencies, catalogued on nyc.gov since he took office on January 1, 2026." />
 
-  <link rel="stylesheet" href="https://use.typekit.net/qqk2vto.css" />
-  <link rel="stylesheet" href="https://vital-city-nyc.github.io/vital-city-design-system/tokens/tokens.css" />
-  <link rel="stylesheet" href="https://vital-city-nyc.github.io/vital-city-design-system/fonts/fonts.css" />
-  <link rel="stylesheet" href="https://vital-city-nyc.github.io/vital-city-design-system/components/components.css" />
-  <link rel="stylesheet" href="styles.css?v=20261224a" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Mamdani administration transcript &amp; press release search" />
+  <meta property="og:description" content="Every speech, press conference and statement from Mayor Zohran Mamdani, plus New York City agencies’ press releases, searchable by word. With a map of where he’s been." />
+  <meta property="og:url" content="https://joshgreenman1973.github.io/nyc-mamdani-transcripts/" />
+  <meta property="og:image" content="https://joshgreenman1973.github.io/nyc-mamdani-transcripts/share.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#111311" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111311'/%3E%3Cpath d='M5 26V12h5v14zM13.500 26V5h5v21zM22 26V16h5v10z' fill='%23ffd23f'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&display=swap" />
+  <link rel="stylesheet" href="house.css?v=20261224c" />
+  <link rel="stylesheet" href="styles.css?v=20261224c" />
 </head>
 <body>
+  <div class="strip"><span>nyc.gov, YouTube, NPR, WNYC and C-SPAN</span><span id="strip-dates"></span></div>
   <header class="page-header">
     <div class="wrap">
-      <p class="kicker">On the record &middot; New York City</p>
-      <h1 class="vc-gascogne">Mamdani administration transcript &amp; press release search</h1>
-      <p class="lede">
-        Everything said at Mayor Zohran Mamdani&rsquo;s official events
-        &mdash; speeches, press conferences, prepared remarks, statements and his
-        quotes inside press releases &mdash; plus the press releases of New York
-        City&rsquo;s agencies, all catalogued since he took office on
-        January&nbsp;1,&nbsp;2026. The mayor&rsquo;s words stay the center of it;
-        the agency releases widen it into a citywide search. Look for a word or
-        topic, and <strong>filter by agency</strong> to see who said it.
-      </p>
+      <h1>Mamdani administration transcript &amp; press release search</h1>
+      <p class="finding" id="finding">Everything Mayor Zohran Mamdani&rsquo;s administration has put on the record, searchable by word.</p>
+      <figure class="week" id="week"></figure>
+      <p class="meta" id="meta">Loading archive&hellip;</p>
       <details class="about">
-        <summary>About this archive &amp; its sources</summary>
+        <summary>About this archive and its sources</summary>
         <p class="lede lede--small">
-          Transcripts include reporters&rsquo; questions and other officials at the
+          Speeches, press conferences, prepared remarks, statements and the
+          mayor&rsquo;s quotes inside press releases, plus the press releases of New
+          York City&rsquo;s agencies, since he took office. Transcripts include reporters&rsquo; questions and other officials at the
           same event. Toggle <strong>Only the mayor&rsquo;s words</strong> below to
           narrow to lines spoken or quoted by him. Most items are official
           transcripts the mayor&rsquo;s office publishes; the archive also pulls in
@@ -42,7 +45,6 @@
           its transcript is &mdash; filter by <strong>reliability</strong> below.
         </p>
       </details>
-      <p class="meta" id="meta">Loading archive&hellip;</p>
     </div>
   </header>
 
@@ -59,15 +61,15 @@
     <div id="search-view">
     <section class="controls" aria-label="Search and filters">
       <div class="active-topic hidden" id="active-topic" aria-live="polite"></div>
-      <div class="mode-toggle" role="tablist" aria-label="Search mode">
-        <button id="mode-keyword" class="mode-btn active" type="button" role="tab" aria-selected="true">Keyword</button>
-        <button id="mode-semantic" class="mode-btn" type="button" role="tab" aria-selected="false">Ask in plain language</button>
-      </div>
-
       <div class="search-row">
         <label class="visually-hidden" for="q">Search</label>
         <input id="q" type="search" placeholder="Search — multiple words narrow (AND); use quotes for an exact phrase, e.g. &ldquo;rent freeze&rdquo;" autocomplete="off" />
         <button id="clear" type="button" aria-label="Clear search">&times;</button>
+      </div>
+
+      <div class="mode-toggle" role="tablist" aria-label="Search mode">
+        <button id="mode-keyword" class="mode-btn active" type="button" role="tab" aria-selected="true">Keyword</button>
+        <button id="mode-semantic" class="mode-btn" type="button" role="tab" aria-selected="false">Ask in plain language</button>
       </div>
 
       <p class="mode-hint hidden" id="mode-hint">
@@ -77,7 +79,7 @@
       </p>
 
       <div class="scope-control" role="group" aria-label="How wide to search">
-        <span class="scope-label">Search</span>
+        <span class="scope-label">Search in</span>
         <div class="scope-seg">
           <button id="scope-cityhall" type="button" class="scope-btn active" aria-pressed="true">
             Mayor &amp; City Hall <span class="scope-count" data-scope-count="cityhall"></span>
@@ -176,7 +178,7 @@
 
     <section id="trends-view" class="trends hidden" aria-label="Trends and themes">
       <div class="trends-intro">
-        <h2 class="vc-gascogne">What the mayor talks about</h2>
+        <h2>What the mayor talks about</h2>
         <p class="trends-lede">
           Every item is sorted into policy themes from a published keyword list.
           Each bar shows how many items touched a theme that month &mdash; an item
@@ -194,7 +196,7 @@
       </figure>
 
       <section class="speech" id="speech" aria-label="The mayor&rsquo;s language" hidden>
-        <h3 class="speech-heading vc-gascogne">How the mayor speaks</h3>
+        <h3 class="speech-heading">How the mayor speaks</h3>
         <p class="speech-note" id="speech-note">
           Drawn only from the mayor&rsquo;s own words &mdash; his transcript turns
           and the quotes attributed to him in press releases, never reporters&rsquo;
@@ -215,7 +217,7 @@
         </div>
       </section>
 
-      <h3 class="digest-heading vc-gascogne">Monthly digest</h3>
+      <h3 class="digest-heading">Monthly digest</h3>
       <p class="digest-note">
         The leading themes each month, with verbatim quotes from the mayor &mdash;
         selected automatically by theme keyword, not paraphrased. Each links to its source.
@@ -225,10 +227,10 @@
 
     <section id="places-view" class="places hidden" aria-label="Where the mayor has been">
       <div class="trends-intro">
-        <h2 class="vc-gascogne">Where the mayor has been</h2>
+        <h2>Where the mayor has been</h2>
         <p class="trends-lede">
           Mayor Mamdani&rsquo;s known stops outside City Hall and Gracie Mansion.
-          Search by neighborhood, venue or event, or play the year and watch
+          Search by neighborhood, venue or event, or press play and watch
           them appear.
         </p>
         <p class="schedule-coverage" id="pl-coverage">Loading the map&hellip;</p>
@@ -248,9 +250,14 @@
       </div>
       <div class="pl-grid">
         <div class="pl-mapside">
+          <div class="pl-modes" id="pl-modes" role="group" aria-label="Map style">
+            <button type="button" data-m="dots" aria-pressed="true">Dots</button><button type="button" data-m="heat" aria-pressed="false">Heat map</button>
+          </div>
           <div class="pl-mapbox">
+            <canvas id="pl-heat" class="hidden" aria-hidden="true"></canvas>
             <svg id="pl-map" role="img" aria-label="Map of New York City with a dot for each place the mayor has been. The list has the same information."></svg>
-            <div class="pl-date"><span id="pl-day" class="vc-gascogne"></span><span id="pl-count"></span></div>
+            <div class="pl-date"><span id="pl-day"></span><span id="pl-count"></span></div>
+            <div class="pl-away" id="pl-away" role="group" aria-label="Stops outside the city"></div>
             <div class="pl-zoom">
               <button type="button" id="pl-in" aria-label="Zoom in">+</button>
               <button type="button" id="pl-out" aria-label="Zoom out">&minus;</button>
@@ -264,7 +271,7 @@
             <button type="button" id="pl-speed">Speed: normal</button>
           </div>
           <p class="pl-now" id="pl-now"></p>
-          <p class="pl-key"><i class="k-dot"></i>A place he stopped; bigger means more stops <i class="k-home"></i>City Hall and Gracie Mansion, not counted</p>
+          <p class="pl-key"><span class="k-dots"><i class="k-dot"></i>A place he stopped; bigger means more stops</span><span class="k-heat"><i class="k-ramp"></i>Few to many known stops nearby. March through June weighs more because his full calendar covers it.</span> <span><i class="k-home"></i>City Hall and Gracie Mansion, not counted</span></p>
         </div>
         <div class="pl-listside">
           <p class="pl-summary" id="pl-summary" aria-live="polite"></p>
@@ -277,7 +284,7 @@
 
     <section id="schedule-view" class="schedule hidden" aria-label="Public schedule">
       <div class="trends-intro">
-        <h2 class="vc-gascogne">The mayor&rsquo;s public days</h2>
+        <h2>The mayor&rsquo;s public days</h2>
         <p class="trends-lede">
           What the mayor does in public, built from the daily
           &ldquo;Mayor&rsquo;s Public Schedule&rdquo; advisories his press office
@@ -290,11 +297,11 @@
 
       <div class="stat-grid" id="schedule-stats"></div>
 
-      <h3 class="digest-heading vc-gascogne">What kind of events</h3>
+      <h3 class="digest-heading">What kind of events</h3>
       <p class="digest-note">Every public event on those days, grouped by type from a published keyword list.</p>
       <div class="type-bars" id="schedule-types"></div>
 
-      <h3 class="digest-heading vc-gascogne">How open to the press</h3>
+      <h3 class="digest-heading">How open to the press</h3>
       <p class="digest-note">
         The advisories use different language for each event. &ldquo;Open to all
         press&rdquo; means just show up; the rest require an RSVP or press-office
@@ -304,13 +311,13 @@
       </p>
       <div class="type-bars" id="schedule-access"></div>
 
-      <h3 class="digest-heading vc-gascogne">Day by day</h3>
+      <h3 class="digest-heading">Day by day</h3>
       <p class="digest-note">Most recent first. Times are as announced; &ldquo;approx.&rdquo; is the office&rsquo;s own label.</p>
       <div class="sched-days" id="schedule-days"></div>
     </section>
     <section id="qa-view" class="qa hidden" aria-label="Press questions and the mayor's answers">
       <div class="trends-intro">
-        <h2 class="vc-gascogne">Every question, every answer</h2>
+        <h2>Every question, every answer</h2>
         <p class="trends-lede">
           Each question a reporter or interviewer has put to the mayor at an event
           City Hall transcribed and published on nyc.gov, paired with what he said
@@ -324,7 +331,7 @@
       <section class="controls" aria-label="Search questions and answers">
         <div class="search-row">
           <label class="visually-hidden" for="qa-q">Search questions and answers</label>
-          <input id="qa-q" type="search" placeholder="Search — words narrow (AND); quotes for an exact phrase, e.g. &ldquo;rent freeze&rdquo;" autocomplete="off" />
+          <input id="qa-q" type="search" placeholder="Search words, or &ldquo;an exact phrase&rdquo;" autocomplete="off" />
           <button id="qa-clear" type="button" aria-label="Clear search">&times;</button>
         </div>
 
@@ -393,7 +400,7 @@
     </section>
     <section id="commitments-view" class="qa cm hidden" aria-label="Commitments ledger">
       <div class="trends-intro">
-        <h2 class="vc-gascogne">What the mayor has promised</h2>
+        <h2>What the mayor has promised</h2>
         <p class="trends-lede">
           Specific, checkable commitments made since Jan. 1, 2026, in the mayor&rsquo;s
           own remarks, City Hall press releases and executive orders. Each is quoted
@@ -404,14 +411,14 @@
         <p class="schedule-coverage" id="cm-meta"></p>
       </div>
 
-      <h3 class="digest-heading vc-gascogne">When they come due</h3>
+      <h3 class="digest-heading">When they come due</h3>
       <p class="digest-note">Commitments with a date, by quarter. Grey bars are quarters already past; a promise dated only by year counts in that year&rsquo;s last quarter. Click a bar to filter.</p>
       <div class="cm-timeline" id="cm-timeline" aria-label="Commitments by quarter due"></div>
 
       <section class="controls" aria-label="Search and filter commitments">
         <div class="search-row">
           <label class="visually-hidden" for="cm-q">Search commitments</label>
-          <input id="cm-q" type="search" placeholder="Search &mdash; e.g. buses, child care, NYCHA" autocomplete="off" />
+          <input id="cm-q" type="search" placeholder="Search words, or &ldquo;an exact phrase&rdquo;" e.g. buses, child care, NYCHA" autocomplete="off" />
           <button id="cm-clear" type="button" aria-label="Clear search">&times;</button>
         </div>
         <div class="topics" id="cm-topics" aria-label="Themes"></div>
@@ -423,7 +430,7 @@
           <label class="qa-radio"><input type="radio" name="cm-status" value="none" /> No date given</label>
         </div>
         <div class="scope-control qa-field">
-          <label class="qa-radio"><input type="checkbox" id="cm-routine" /> Include short-term and routine items, such as storm operations and event logistics (<span id="cm-routine-n"></span>)</label>
+          <label class="qa-radio"><input type="checkbox" id="cm-routine" /> Include short-term and routine items, such as storm operations and event logistics <span class="topic-count" id="cm-routine-n"></span></label>
         </div>
       </section>
 
@@ -464,9 +471,9 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261224a"></script>
-  <script src="qa.js"></script>
-  <script src="commitments.js"></script>
-  <script src="visits.js?v=20261224a"></script>
+  <script src="app.js?v=20261224c"></script>
+  <script src="qa.js?v=20261224c"></script>
+  <script src="commitments.js?v=20261224c"></script>
+  <script src="visits.js?v=20261224c"></script>
 </body>
 </html>

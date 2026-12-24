@@ -479,8 +479,8 @@ The "Public schedule" tab summarizes the mayor's announced public events.
 
 ## Where the mayor has been (map of stops)
 
-The "Where he’s been" tab shows 380 known stops at 329 places from Jan. 1 to
-Dec. 23, 2026, with a timeline that plays them in order. The data is in
+The "Where he’s been" tab shows the mayor’s known stops since Jan. 1, 2026 (414 stops at 360 places
+as of Dec. 24, 2026), with a timeline that plays them in order. The data is in
 `data/visits.json`, built by `visits/build_visits.py`.
 
 - **Three sources, labeled on every stop.**
@@ -488,9 +488,13 @@ Dec. 23, 2026, with a timeline that plays them in order. The data is in
     2026, released under the Freedom of Information Law and already published at
     [joshgreenman1973.github.io/experiments/mamdani-schedules](https://joshgreenman1973.github.io/experiments/mamdani-schedules/).
     Each stop links to its calendar page.
-  - *Press schedule* (79 stops): the press office’s daily emailed advisory, for
+  - *Press schedule* (113 stops): the press office’s daily emailed advisory, for
     January, February and July through December. When the advisory gives no address
     but a transcript or release for the same event names the place, that is used.
+    For 35 of these, the place came from a web search in December 2026: a news story,
+    a photo caption or the organizer’s own listing for that event, linked as “Location.”
+    A few of those listings confirm the venue and date but do not mention the mayor. Each
+    quote was checked against the page, or read directly where a script could not open it.
   - *Transcript or release* (55 stops): on days with no advisory, or for events
     missing from one, a transcript, release or video caption that names the place.
     Each has the supporting quote in `visits/stops.json`. These quotes were found
@@ -499,13 +503,14 @@ Dec. 23, 2026, with a timeline that plays them in order. The data is in
   or get canceled, and some stops are never announced.
 - **Coverage is uneven, so months can’t be compared.** March through June comes
   from a full calendar, private meetings included. The other months hold only what
-  was announced or transcribed. About 100 in-person events announced in those months gave
-  no usable address and are not shown, along with four illegible or
+  was announced or transcribed. Roughly 75 in-person events announced in those months
+  could not be placed and are not shown, along with four illegible or
   incomplete calendar entries. More dots in spring does not mean he traveled more.
 - **What counts as a stop.** Anything outside City Hall and Gracie Mansion. Events
   at those two are left out, as are staff preparation sessions, holds, phone calls
-  and video meetings. Back-to-back entries at one place are one stop. Trips
-  outside the city are listed but not on the map.
+  and video meetings. Back-to-back entries at one place are one stop. Places
+  outside the city are listed beside the map, with the straight-line distance and
+  direction from City Hall, and light up in date order when the timeline plays.
 - **Placing the dots.** Addresses were located with the Department of City Planning’s
   GeoSearch and checked against street and borough. Corners come from the city’s street
   centerline file and parks from its parks file. The neighborhood is whichever 2020
@@ -514,8 +519,16 @@ Dec. 23, 2026, with a timeline that plays them in order. The data is in
   street, park or neighborhood.
 - **Wording.** Calendar titles are lightly edited to spell out abbreviations; the
   linked calendar page has the original.
-- **Refresh.** This tab does not update with the twice-daily refresh, because its
-  sources arrive by email or records request. It is updated by hand.
+- **Heat map.** The same stops, with each one spread over roughly the surrounding half
+  mile and the overlaps added up. The scale is relative to the busiest spot in the
+  current search and is compressed so quieter areas stay visible. It shows where known
+  stops cluster, and spring weighs more because that calendar is complete.
+- **Refresh.** An automated task reads the press office’s schedule emails on Mondays,
+  Wednesdays and Fridays, when the computer it runs on is awake. An AI model decides what
+  each event is and where it happened; a script then rejects any address that is not word
+  for word in the email, a transcript or a published page, or that does not match a real
+  address in that borough. Events with no findable location are left off and rechecked
+  for 10 days. The tab shows how far the schedules have been checked.
 
 <a name="press-qa"></a>
 

@@ -196,11 +196,39 @@
       $("#meta").textContent = "Could not load archive: " + err.message;
     });
 
+  // Items per week, the mayor's own beside the agencies' releases.
+  function drawWeeks(items) {
+    const t = (iso) => Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)) / 864e5;
+    const days = items.map((i) => t(i.iso_date)), first = Math.min(...days), last = Math.max(...days);
+    const n = Math.floor((last - first) / 7) + 1, mayor = Array(n).fill(0), agency = Array(n).fill(0);
+    items.forEach((i, k) => { (!isCityHall(i.source) ? agency : mayor)[Math.floor((days[k] - first) / 7)]++; });
+    const top = Math.max(...mayor.map((m, k) => m + agency[k])), W = 1000, H = 100, bw = W / n;
+    let bars = "", months = "";
+    for (let k = 0; k < n; k++) {
+      const m = mayor[k] / top * H, g = agency[k] / top * H, x = k * bw;
+      const from = new Date((first + k * 7) * 864e5).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+      bars += `<g><title>Week of ${from}: ${mayor[k]} from the mayor’s office, ${agency[k]} from agencies</title>` +
+        `<rect x="${x}" y="0" width="${bw}" height="${H}" fill="transparent"/>` +
+        `<rect x="${x}" y="${H - m}" width="${bw - 2.5}" height="${m}" fill="var(--sun)"/>` +
+        `<rect x="${x}" y="${H - m - g}" width="${bw - 2.5}" height="${g}" fill="var(--cobalt)"/></g>`;
+    }
+    const names = [];
+    for (let d = first; d <= last; d++) {
+      const x = new Date(d * 864e5);
+      if (x.getUTCDate() === 1 && x.getUTCMonth() % 3 === 0) names.push([(d - first) / (last - first + 1) * 100, x.toLocaleDateString("en-US", { month: "long", timeZone: "UTC" }) + (x.getUTCMonth() === 0 && d > first ? " " + x.getUTCFullYear() : "")]);
+    }
+    $("#week").innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Items published per week, up to ${top} in a week">${bars}</svg>` +
+      `<div class="week-x">${names.map(([p, s]) => `<b style="left:${p.toFixed(2)}%">${s}</b>`).join("")}</div>` +
+      `<figcaption><span><i style="background:var(--sun)"></i>Mayor’s office</span><span><i style="background:var(--cobalt)"></i>City agencies</span> Items per week. The busiest had ${top}.${(last - first + 1) % 7 ? " The last bar is a partial week." : ""}</figcaption>`;
+  }
+
   function start() {
     const items = CORPUS.items.filter((i) => !i._merged);
-    $("#meta").textContent =
-      `${CORPUS.total} items from ${formatRange(items)}. ` +
-      `Last refreshed ${formatGenerated(CORPUS.generated_at)}.`;
+    $("#finding").textContent =
+      `${CORPUS.total.toLocaleString()} speeches, press conferences, orders and press releases from the mayor’s office and city agencies since January 1, 2026, all searchable by word.`;
+    $("#strip-dates").textContent = formatRange(items);
+    $("#meta").textContent = `Updated ${formatGenerated(CORPUS.generated_at)} New items are added twice a day.`;
+    drawWeeks(items);
     Object.entries(CORPUS.type_counts || {}).forEach(([t, n]) => {
       const el = document.querySelector(`.count[data-count="${t}"]`);
       if (el) el.textContent = `(${n})`;
@@ -450,7 +478,7 @@
         const t = hi > lo ? (Math.sqrt(w.count) - lo) / (hi - lo) : 1; // 0..1
         const size = (0.8 + t * 2.0).toFixed(2); // rem
         const weight = t > 0.66 ? 700 : t > 0.33 ? 600 : 500;
-        const color = t > 0.66 ? "var(--vc-orange)" : t > 0.33 ? "var(--vc-black)" : "var(--vc-charcoal)";
+        const color = t > 0.66 ? "var(--accent)" : t > 0.33 ? "var(--fg)" : "var(--fg2)";
         const b = document.createElement("button");
         b.type = "button";
         b.className = "cloud-word";
@@ -614,7 +642,7 @@
         });
       });
       card.innerHTML =
-        `<h4 class="digest-month vc-gascogne">${formatMonthLong(dg.month)}</h4>` +
+        `<h4 class="digest-month">${formatMonthLong(dg.month)}</h4>` +
         `<p class="digest-meta">${dg.items} item${dg.items === 1 ? "" : "s"} · leading themes:</p>` +
         `<div class="digest-themes">${themeList}</div>` +
         `<div class="digest-quotes">${quotesHtml}</div>`;
@@ -775,7 +803,7 @@
     $("#mode-hint").classList.toggle("hidden", !semantic);
     $("#q").placeholder = semantic
       ? "Ask in plain language, e.g. how will buses become free?"
-      : "Search — multiple words narrow (AND); use quotes for an exact phrase, e.g. “rent freeze”";
+      : "Search words, or “an exact phrase”";
   }
 
   // ---- public schedule view ----
@@ -783,9 +811,9 @@
     if (h == null) return "";
     let hr = Math.floor(h), min = Math.round((h - hr) * 60);
     if (min === 60) { hr += 1; min = 0; }
-    const ap = hr >= 12 ? "PM" : "AM";
+    const ap = hr >= 12 ? "p.m." : "a.m.";
     let h12 = hr % 12; if (h12 === 0) h12 = 12;
-    return `${h12}:${String(min).padStart(2, "0")} ${ap}`;
+    return `${h12}${min ? ":" + String(min).padStart(2, "0") : ""} ${ap}`;
   }
 
   function renderSchedule() {
@@ -795,7 +823,7 @@
     if (cov) {
       cov.innerHTML =
         `<strong>${s.days}</strong> schedule days on file (${formatDayLong(s.date_min)} – ${formatDayLong(s.date_max)}), ` +
-        `<strong>${s.events}</strong> public events. This is a sample of the days the press office issued an advisory, not every day in office &mdash; the archive is growing as more are added.`;
+        `<strong>${s.events}</strong> public events. This tab covers only those days and has not been extended since. For the rest of the year, see &ldquo;Where he&rsquo;s been.&rdquo;`;
     }
     const cards = [
       ["Public events", s.events],
@@ -808,7 +836,7 @@
     const sg = $("#schedule-stats");
     if (sg) {
       sg.innerHTML = cards.map(([label, val]) =>
-        `<div class="stat-card"><div class="stat-num vc-gascogne">${val}</div><div class="stat-label">${label}</div></div>`
+        `<div class="stat-card"><div class="stat-num">${val}</div><div class="stat-label">${label}</div></div>`
       ).join("");
     }
     // Type bars.
@@ -861,7 +889,7 @@
           ? `<ol class="ev-list">${events}</ol>`
           : `<p class="ev-none">No public events scheduled.</p>`;
         return `<article class="sched-day">` +
-          `<h4 class="sched-date vc-gascogne">${formatDayLong(d.date)}` +
+          `<h4 class="sched-date">${formatDayLong(d.date)}` +
           `<span class="sched-weekday">${escapeHtml(d.weekday || "")}</span></h4>` +
           body + `</article>`;
       }).join("");
@@ -903,7 +931,7 @@
       tab.setAttribute("aria-selected", String(active));
       tab.classList.toggle("hidden", !o.show); // hide tab if its data didn't load
     });
-    if (VIEW !== "search" && !URL_RESTORING) window.scrollTo({ top: 0, behavior: "smooth" });
+    if (VIEW !== "search" && !URL_RESTORING) toTabs();
     // Leaving the Q&A or map view hands the URL back to the archive search.
     const urlView = new URLSearchParams(window.location.search).get("view");
     if (["qa", "places"].includes(urlView) && VIEW !== urlView) {
@@ -911,6 +939,12 @@
       runSearch();
     }
     document.dispatchEvent(new CustomEvent("vc:viewchange", { detail: VIEW }));
+  }
+
+  // Start a newly opened tab at its beginning without pushing the page back to the masthead.
+  function toTabs() {
+    const y = $("main").getBoundingClientRect().top + window.scrollY;
+    if (window.scrollY > y) window.scrollTo({ top: y, behavior: "auto" });
   }
 
   // Restrict the result set to a tagged theme, jump to search, and show a pill.
@@ -1503,7 +1537,7 @@
       const bh = c === 0 ? 1 : Math.max(2, (c / max) * h);
       const x = i * slotW + (slotW - barW) / 2;
       const y = h - bh;
-      const fill = c === 0 ? "var(--vc-cloud)" : "var(--vc-orange)";
+      const fill = c === 0 ? "var(--line)" : "var(--accent)";
       html += `<rect x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="${barW.toFixed(2)}" height="${bh.toFixed(2)}" fill="${fill}"><title>${months[i]}: ${c}</title></rect>`;
     });
     // Month labels — first, last, and any peak.
@@ -1514,7 +1548,7 @@
       const x = i * slotW + slotW / 2;
       const m = months[i];
       const lbl = formatMonthShort(m);
-      html += `<text x="${x.toFixed(2)}" y="${h + 11}" text-anchor="middle" font-size="9" font-family="halyard-text, sans-serif" fill="var(--vc-charcoal)">${lbl}${counts[i] === max && max > 1 ? ` · ${max}` : ""}</text>`;
+      html += `<text x="${(i === 0 ? slotW * 0.22 : x).toFixed(2)}" y="${h + 11}" text-anchor="${i === 0 ? "start" : "middle"}" font-size="11" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" fill="var(--fg2)">${lbl}${i === peakIdx && max > 1 ? `: ${max}` : ""}</text>`;
     });
     svg.innerHTML = html;
     $("#frequency-term").textContent = `“${q}”`;
@@ -2014,6 +2048,9 @@
 
   function formatGenerated(s) {
     if (!s) return "unknown";
-    return s.replace("T", " ").replace("Z", " UTC");
+    const d = new Date(s);
+    if (isNaN(d)) return s;
+    return d.toLocaleString("en-US", { timeZone: "America/New_York", month: "long", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" })
+      .replace(/ at |, (?=\d+:)/, " at ").replace(" AM", " a.m.").replace(" PM", " p.m.");
   }
 })();
