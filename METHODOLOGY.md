@@ -475,6 +475,48 @@ The "Public schedule" tab summarizes the mayor's announced public events.
   public web sources), this dataset comes from email and is updated separately as
   new advisories are added.
 
+<a name="places"></a>
+
+## Where the mayor has been (map of stops)
+
+The "Where he’s been" tab shows 380 known stops at 329 places from Jan. 1 to
+Dec. 23, 2026, with a timeline that plays them in order. The data is in
+`data/visits.json`, built by `visits/build_visits.py`.
+
+- **Three sources, labeled on every stop.**
+  - *Mayor’s calendar* (246 stops): his own daily calendar for March through June
+    2026, released under the Freedom of Information Law and already published at
+    [joshgreenman1973.github.io/experiments/mamdani-schedules](https://joshgreenman1973.github.io/experiments/mamdani-schedules/).
+    Each stop links to its calendar page.
+  - *Press schedule* (79 stops): the press office’s daily emailed advisory, for
+    January, February and July through December. When the advisory gives no address
+    but a transcript or release for the same event names the place, that is used.
+  - *Transcript or release* (55 stops): on days with no advisory, or for events
+    missing from one, a transcript, release or video caption that names the place.
+    Each has the supporting quote in `visits/stops.json`. These quotes were found
+    by an AI model, then checked word for word against the source by script.
+- **Scheduled is not confirmed.** Calendars and advisories are plans. Events move
+  or get canceled, and some stops are never announced.
+- **Coverage is uneven, so months can’t be compared.** March through June comes
+  from a full calendar, private meetings included. The other months hold only what
+  was announced or transcribed. About 100 in-person events announced in those months gave
+  no usable address and are not shown, along with four illegible or
+  incomplete calendar entries. More dots in spring does not mean he traveled more.
+- **What counts as a stop.** Anything outside City Hall and Gracie Mansion. Events
+  at those two are left out, as are staff preparation sessions, holds, phone calls
+  and video meetings. Back-to-back entries at one place are one stop. Trips
+  outside the city are listed but not on the map.
+- **Placing the dots.** Addresses were located with the Department of City Planning’s
+  GeoSearch and checked against street and borough. Corners come from the city’s street
+  centerline file and parks from its parks file. The neighborhood is whichever 2020
+  Neighborhood Tabulation Area contains the point, so its name may differ from
+  the one residents use. A stop marked “dot is approximate” is known only to a
+  street, park or neighborhood.
+- **Wording.** Calendar titles are lightly edited to spell out abbreviations; the
+  linked calendar page has the original.
+- **Refresh.** This tab does not update with the twice-daily refresh, because its
+  sources arrive by email or records request. It is updated by hand.
+
 <a name="press-qa"></a>
 
 ## Press Q&amp;A: every question and answer

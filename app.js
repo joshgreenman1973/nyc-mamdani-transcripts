@@ -112,6 +112,7 @@
   // start time and title; it was checked by hand.
   const CAL_PAGE = "/experiments/mamdani-schedules/";
   let CAL = null; // {from, to, items: {url: [{s, t}]}}
+  let ONMAP = null; // data/visits.json: transcript url -> place name, for "On the map" links
   let THEMES = null; // data/topics.json: {taxonomy, months, monthly, totals, itemTopics, digest}
   let SCHED = null; // data/schedule.json: {source, caveat, stats, days}
   let TOPIC_FILTER = null; // active theme id restricting the result set, or null
@@ -161,6 +162,13 @@
     .then((c) => { if (c && c.items) CAL = c; })
     .catch(() => {});
 
+  const visitsReady = getJSON("data/visits.json" + DAY)
+    .then((d) => {
+      ONMAP = {};
+      d.visits.forEach((v) => { if (v.x) ONMAP[v.x.u] = d.places[v.p].n; });
+    })
+    .catch(() => {});
+
   getJSON("data/schedule.json" + DAY)
     .then((d) => {
       if (!d || !d.days || !d.days.length) return;
@@ -182,7 +190,7 @@
       return loadText(); // no list: fall back to loading everything first
     })
     // Calendar links are an extra on each row; don't hold the page for them.
-    .then(() => Promise.race([calendarReady, new Promise((r) => setTimeout(r, 1000))]))
+    .then(() => Promise.race([Promise.all([calendarReady, visitsReady]), new Promise((r) => setTimeout(r, 1000))]))
     .then(start)
     .catch((err) => {
       $("#meta").textContent = "Could not load archive: " + err.message;
@@ -717,6 +725,7 @@
     $("#mode-semantic").addEventListener("click", () => setMode("semantic"));
     $("#view-search").addEventListener("click", () => setView("search"));
     $("#view-trends").addEventListener("click", () => setView("trends"));
+    $("#view-places").addEventListener("click", () => setView("places"));
     $("#view-schedule").addEventListener("click", () => setView("schedule"));
     $("#view-qa").addEventListener("click", () => setView("qa"));
     $("#view-commitments").addEventListener("click", () => setView("commitments"));
@@ -880,6 +889,7 @@
     const tabs = {
       search: { tab: "#view-search", panel: "#search-view", show: true },
       trends: { tab: "#view-trends", panel: "#trends-view", show: !!THEMES },
+      places: { tab: "#view-places", panel: "#places-view", show: true },
       schedule: { tab: "#view-schedule", panel: "#schedule-view", show: !!SCHED },
       qa: { tab: "#view-qa", panel: "#qa-view", show: true },
       commitments: { tab: "#view-commitments", panel: "#commitments-view", show: true },
@@ -894,8 +904,9 @@
       tab.classList.toggle("hidden", !o.show); // hide tab if its data didn't load
     });
     if (VIEW !== "search" && !URL_RESTORING) window.scrollTo({ top: 0, behavior: "smooth" });
-    // Leaving the Q&A view hands the URL back to the archive search.
-    if (VIEW !== "qa" && new URLSearchParams(window.location.search).get("view") === "qa") {
+    // Leaving the Q&A or map view hands the URL back to the archive search.
+    const urlView = new URLSearchParams(window.location.search).get("view");
+    if (["qa", "places"].includes(urlView) && VIEW !== urlView) {
       history.replaceState(null, "", window.location.pathname);
       runSearch();
     }
@@ -1126,6 +1137,7 @@
     const p = new URLSearchParams(window.location.search);
     if (p.get("view") === "qa") VIEW = "qa";
     if (p.get("view") === "commitments") VIEW = "commitments";
+    if (p.get("view") === "places") VIEW = "places";
     MODE = p.get("mode") === "semantic" ? "semantic" : "keyword";
     if (p.has("q")) $("#q").value = p.get("q");
     if (p.has("from")) $("#from").value = p.get("from");
@@ -1158,7 +1170,7 @@
   }
 
   function writeURL(state) {
-    if (URL_RESTORING || VIEW === "qa" || VIEW === "commitments") return;
+    if (URL_RESTORING || VIEW === "qa" || VIEW === "commitments" || VIEW === "places") return;
     const p = new URLSearchParams();
     if (MODE === "semantic") p.set("mode", "semantic");
     if (state.q) p.set("q", state.q);
@@ -1769,11 +1781,29 @@
 
     const cal = calendarLink(item);
     if (cal) actions.append(cal);
+    const spot = mapLink(item);
+    if (spot) actions.append(spot);
 
     rowEl.append(meta, title, snip, actions);
     rowEl.addEventListener("click", () => toggleExpand(li, item, re, toggle, mayorOnly));
     li.appendChild(rowEl);
     return li;
+  }
+
+  // Link from an archive item to its place in the "Where he's been" tab.
+  function mapLink(item) {
+    const url = ONMAP && [item.url, ...(item._videos || []).map((v) => v.url)].find((u) => ONMAP[u]);
+    if (!url) return null;
+    const a = document.createElement("a");
+    a.href = "?view=places";
+    a.textContent = `On the map: ${ONMAP[url]}`;
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      setView("places");
+      document.dispatchEvent(new CustomEvent("vc:showvisit", { detail: url }));
+    });
+    return a;
   }
 
   // Link from an archive item to the mayor's calendar for that day: to the matching

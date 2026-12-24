@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="https://vital-city-nyc.github.io/vital-city-design-system/tokens/tokens.css" />
   <link rel="stylesheet" href="https://vital-city-nyc.github.io/vital-city-design-system/fonts/fonts.css" />
   <link rel="stylesheet" href="https://vital-city-nyc.github.io/vital-city-design-system/components/components.css" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261224a" />
 </head>
 <body>
   <header class="page-header">
@@ -50,6 +50,7 @@
     <nav class="view-tabs" role="tablist" aria-label="View">
       <button id="view-search" class="view-tab active" type="button" role="tab" aria-selected="true">Search the archive</button>
       <button id="view-trends" class="view-tab" type="button" role="tab" aria-selected="false">Trends &amp; themes</button>
+      <button id="view-places" class="view-tab" type="button" role="tab" aria-selected="false">Where he&rsquo;s been</button>
       <button id="view-schedule" class="view-tab" type="button" role="tab" aria-selected="false">Public schedule</button>
       <button id="view-qa" class="view-tab" type="button" role="tab" aria-selected="false">Press Q&amp;A</button>
       <button id="view-commitments" class="view-tab" type="button" role="tab" aria-selected="false">Commitments</button>
@@ -220,6 +221,58 @@
         selected automatically by theme keyword, not paraphrased. Each links to its source.
       </p>
       <div class="digest" id="digest"></div>
+    </section>
+
+    <section id="places-view" class="places hidden" aria-label="Where the mayor has been">
+      <div class="trends-intro">
+        <h2 class="vc-gascogne">Where the mayor has been</h2>
+        <p class="trends-lede">
+          Mayor Mamdani&rsquo;s known stops outside City Hall and Gracie Mansion.
+          Search by neighborhood, venue or event, or play the year and watch
+          them appear.
+        </p>
+        <p class="schedule-coverage" id="pl-coverage">Loading the map&hellip;</p>
+      </div>
+      <div class="search-row">
+        <input id="pl-q" type="search" autocomplete="off" aria-label="Search the mayor's stops" placeholder="Search stops, e.g. Jackson Heights, church, press conference" />
+        <button id="pl-clear" type="button" aria-label="Clear search">&times;</button>
+      </div>
+      <div class="pl-boros" id="pl-boros" role="group" aria-label="Filter by borough">
+        <button type="button" data-b="" aria-pressed="true">Everywhere</button>
+        <button type="button" data-b="Manhattan" aria-pressed="false">Manhattan</button>
+        <button type="button" data-b="Brooklyn" aria-pressed="false">Brooklyn</button>
+        <button type="button" data-b="Queens" aria-pressed="false">Queens</button>
+        <button type="button" data-b="Bronx" aria-pressed="false">The Bronx</button>
+        <button type="button" data-b="Staten Island" aria-pressed="false">Staten Island</button>
+        <button type="button" data-b="away" aria-pressed="false">Outside the city</button>
+      </div>
+      <div class="pl-grid">
+        <div class="pl-mapside">
+          <div class="pl-mapbox">
+            <svg id="pl-map" role="img" aria-label="Map of New York City with a dot for each place the mayor has been. The list has the same information."></svg>
+            <div class="pl-date"><span id="pl-day" class="vc-gascogne"></span><span id="pl-count"></span></div>
+            <div class="pl-zoom">
+              <button type="button" id="pl-in" aria-label="Zoom in">+</button>
+              <button type="button" id="pl-out" aria-label="Zoom out">&minus;</button>
+              <button type="button" id="pl-reset">Reset</button>
+            </div>
+            <div class="pl-tip hidden" id="pl-tip"></div>
+          </div>
+          <div class="pl-player">
+            <button type="button" id="pl-play">Play the year</button>
+            <input type="range" id="pl-range" step="1" aria-label="Date" />
+            <button type="button" id="pl-speed">Speed: normal</button>
+          </div>
+          <p class="pl-now" id="pl-now"></p>
+          <p class="pl-key"><i class="k-dot"></i>A place he stopped; bigger means more stops <i class="k-home"></i>City Hall and Gracie Mansion, not counted</p>
+        </div>
+        <div class="pl-listside">
+          <p class="pl-summary" id="pl-summary" aria-live="polite"></p>
+          <ol class="pl-list" id="pl-list"></ol>
+          <button type="button" class="qa-more hidden" id="pl-more"></button>
+        </div>
+      </div>
+      <p class="digest-note">Most of these are scheduled stops, not a confirmed log: plans change, and some stops are never announced. <a href="METHODOLOGY.md#places">How this was built and what it misses</a>.</p>
     </section>
 
     <section id="schedule-view" class="schedule hidden" aria-label="Public schedule">
@@ -411,8 +464,9 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261223b"></script>
+  <script src="app.js?v=20261224a"></script>
   <script src="qa.js"></script>
   <script src="commitments.js"></script>
+  <script src="visits.js?v=20261224a"></script>
 </body>
 </html>
