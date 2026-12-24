@@ -86,7 +86,8 @@ NAMES = {  # calendar and press schedule spell the same places differently
     "75th St _37th Rd": "75th St & 37th Rd", "1 Centre St": "David N. Dinkins Municipal Building", 
 }
 
-FIX = {"Herbert Von King Park": (-73.94676, 40.68922)}  # the calendar project had this in the wrong place
+# The calendar project had these in the wrong place until Dec. 24, 2026.
+FIX = {"Herbert Von King Park": (-73.94676, 40.68922), "350 6th Ave": (-74.00041, 40.73198), "690 Brook Ave": (-73.91337, 40.81768)}
 
 # Rough town centers, for the distance and direction shown beside the map.
 AWAY = {"Albany": (-73.7562, 42.6526), "White House, Washington": (-77.0365, 38.8977), "Harrison, N.J.": (-74.1502, 40.7368),
