@@ -2,13 +2,13 @@
  "generated_at": "2026-12-25T11:01:04Z",
  "from_date": "2026-01-01",
  "source": "https://www.nyc.gov/mayors-office/news/",
- "total": 1884,
+ "total": 1886,
  "type_counts": {
+  "video": 211,
   "other": 574,
   "ceremony": 38,
   "agency_release": 522,
   "media_appearance": 91,
-  "video": 209,
   "executive_order": 184,
   "speech": 45,
   "press_conference": 185,
@@ -49,6 +49,128 @@
   "fdny": 44
  },
  "items": [
+  {
+   "link": "/youtube/nsnM_q0Mv3U",
+   "url": "https://www.youtube.com/watch?v=nsnM_q0Mv3U",
+   "youtube_url": "https://www.youtube.com/watch?v=nsnM_q0Mv3U",
+   "youtube_video_id": "nsnM_q0Mv3U",
+   "youtube_duration": 0,
+   "title": "Feliz Navidad, Nueva York",
+   "date": "December 25, 2026",
+   "iso_date": "2026-12-25",
+   "type": "video",
+   "source": "youtube",
+   "reliability": "auto",
+   "text": "Feliz Navidad, Nueva York. Les mando un abrazo desde Gracie Mansion.",
+   "word_count": 11,
+   "speakers": [],
+   "mayor_quotes": [],
+   "mayor_text": "Feliz Navidad, Nueva York. Les mando un abrazo desde Gracie Mansion.",
+   "mayor_word_count": 11,
+   "has_mayor_quotes": false,
+   "caption_source": "auto",
+   "video_segments": [
+    {
+     "t": 0.04,
+     "text": "Feliz Navidad, Nueva York. Les mando un"
+    },
+    {
+     "t": 1.92,
+     "text": "abrazo desde Gracie Mansion."
+    }
+   ]
+  },
+  {
+   "link": "/youtube/Yh1tgmF6k0k",
+   "url": "https://www.youtube.com/watch?v=Yh1tgmF6k0k",
+   "youtube_url": "https://www.youtube.com/watch?v=Yh1tgmF6k0k",
+   "youtube_video_id": "Yh1tgmF6k0k",
+   "youtube_duration": 0,
+   "title": "No more AI tricks in apartment listings",
+   "date": "December 24, 2026",
+   "iso_date": "2026-12-24",
+   "type": "video",
+   "source": "youtube",
+   "reliability": "auto",
+   "text": "This is crazy. This is the same This is nuts. These are different appliances. This is literally a different color. This is wild. New Yorkers [music] deserve to know if they're looking at a real apartment or just AI slop. This should be illegal. Hannah, the creator, posts back, IDK how it's not. Hannah, we're fixing that. We're going to require landlords and brokers [music] to inform prospective buyers and tenants when listing photos or videos have been digitally altered and to share the originals with them. We're taking on rental rip-offs. Oh, yeah. Look at the different apartments.",
+   "word_count": 99,
+   "speakers": [],
+   "mayor_quotes": [],
+   "mayor_text": "This is crazy. This is the same This is nuts. These are different appliances. This is literally a different color. This is wild. New Yorkers [music] deserve to know if they're looking at a real apartment or just AI slop. This should be illegal. Hannah, the creator, posts back, IDK how it's not. Hannah, we're fixing that. We're going to require landlords and brokers [music] to inform prospective buyers and tenants when listing photos or videos have been digitally altered and to share the originals with them. We're taking on rental rip-offs. Oh, yeah. Look at the different apartments.",
+   "mayor_word_count": 99,
+   "has_mayor_quotes": false,
+   "caption_source": "auto",
+   "video_segments": [
+    {
+     "t": 0.14,
+     "text": "This is crazy."
+    },
+    {
+     "t": 2.14,
+     "text": "This is the same This is nuts. These are"
+    },
+    {
+     "t": 5.1,
+     "text": "different appliances. This is literally"
+    },
+    {
+     "t": 6.82,
+     "text": "a different color. This is wild. New"
+    },
+    {
+     "t": 8.9,
+     "text": "Yorkers [music] deserve to know if"
+    },
+    {
+     "t": 10.46,
+     "text": "they're looking at a real apartment or"
+    },
+    {
+     "t": 12.02,
+     "text": "just AI slop."
+    },
+    {
+     "t": 13.4,
+     "text": "This should be illegal. Hannah, the"
+    },
+    {
+     "t": 14.98,
+     "text": "creator, posts back, IDK how it's not."
+    },
+    {
+     "t": 17.82,
+     "text": "Hannah, we're fixing that. We're going"
+    },
+    {
+     "t": 19.34,
+     "text": "to require landlords and brokers [music]"
+    },
+    {
+     "t": 20.98,
+     "text": "to inform prospective buyers and tenants"
+    },
+    {
+     "t": 23.54,
+     "text": "when listing photos or videos have been"
+    },
+    {
+     "t": 25.26,
+     "text": "digitally altered and to share the"
+    },
+    {
+     "t": 26.74,
+     "text": "originals with them. We're taking on"
+    },
+    {
+     "t": 28.46,
+     "text": "rental rip-offs. Oh, yeah."
+    },
+    {
+     "t": 31.94,
+     "text": "Look at the different apartments."
+    }
+   ]
+  },
   {
    "link": "/mayors-office/news/2026/12/mayor-mamdani-kicks-off-2027-with-more-than-600-free-and-low-cos.html",
    "url": "https://www.nyc.gov/mayors-office/news/2026/12/mayor-mamdani-kicks-off-2027-with-more-than-600-free-and-low-cos.html",
@@ -559026,12 +559148,12 @@
     "date": "20260218"
    }
   ],
-  "last_ingest": "2026-12-24",
-  "captions_enabled": false,
+  "last_ingest": "2026-12-25",
+  "captions_enabled": true,
   "rate_limited": false,
   "listed_this_run": 15
  },
- "youtube_last_run": "2026-12-25T11:08:13Z",
+ "youtube_last_run": "2026-12-25T13:17:35Z",
  "external_last_run": "2026-12-25T11:01:36Z",
  "agencies_last_run": "2026-12-23T22:58:11Z",
  "agency_listing_skipped": [
