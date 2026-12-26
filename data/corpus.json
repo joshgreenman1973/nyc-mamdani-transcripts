@@ -559148,12 +559148,12 @@
     "date": "20260218"
    }
   ],
-  "last_ingest": "2026-12-25",
-  "captions_enabled": false,
+  "last_ingest": "2026-12-26",
+  "captions_enabled": true,
   "rate_limited": false,
-  "listed_this_run": 15
+  "listed_this_run": 23
  },
- "youtube_last_run": "2026-12-26T11:08:13Z",
+ "youtube_last_run": "2026-12-26T13:18:14Z",
  "external_last_run": "2026-12-26T11:01:42Z",
  "agencies_last_run": "2026-12-23T22:58:11Z",
  "agency_listing_skipped": [
