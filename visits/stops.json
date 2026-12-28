@@ -2098,5 +2098,35 @@
 "lat": 40.75791,
 "source": "adv",
 "url": "https://www.nyc.gov/mayors-office/news/2026/12/transcript--mayor-mamdani-attends-congresswoman-grace-meng-s-ann.html"
+},
+{
+"date": "2026-12-25",
+"min": 660,
+"title": "Attends National Action Network’s Christmas meal and toy giveaway",
+"place": "National Action Network",
+"address": "6 Hancock Place, New York, NY 10027",
+"lon": -73.95384,
+"lat": 40.81014,
+"source": "adv",
+"web": {
+"url": "https://amsterdamnews.com/news/2026/12/27/al-sharpton-hosting-christmas-toy-giveaway-and-community-meal/",
+"outlet": "New York Amsterdam News",
+"quote": "New York City Mayor Zohran Mamdani and New York State Attorney General Letitia James joined the event to help serve meals and distribute toys."
+}
+},
+{
+"date": "2026-12-26",
+"min": 645,
+"title": "Delivers remarks at Kwanzaa celebration",
+"place": "Brooklyn Children’s Museum",
+"address": "145 Brooklyn Avenue, Brooklyn, NY 11213",
+"lon": -73.9439,
+"lat": 40.67451,
+"source": "adv",
+"web": {
+"url": "https://brooklyn.news12.com/2026/12/26/mayor-mamdani-celebrates-kwanzaa-at-the-brooklyn-childrens-museum-outlines-plans-on-affordability-youth-crime/5z6MINbdAzo1EtexROSDh8",
+"outlet": "News 12 Brooklyn",
+"quote": "Mayor Zohran Mamdani joined families Saturday at the Brooklyn Children's Museum to kick off the first day of Kwanzaa"
+}
 }
 ]
