@@ -2,13 +2,13 @@
  "generated_at": "2026-12-30T11:01:18Z",
  "from_date": "2026-01-01",
  "source": "https://www.nyc.gov/mayors-office/news/",
- "total": 1894,
+ "total": 1895,
  "type_counts": {
+  "video": 212,
   "agency_release": 526,
   "statement": 23,
   "executive_order": 186,
   "ceremony": 39,
-  "video": 211,
   "other": 574,
   "media_appearance": 91,
   "speech": 45,
@@ -49,6 +49,153 @@
   "fdny": 44
  },
  "items": [
+  {
+   "link": "/youtube/0LxfAQsT_ec",
+   "url": "https://www.youtube.com/watch?v=0LxfAQsT_ec",
+   "youtube_url": "https://www.youtube.com/watch?v=0LxfAQsT_ec",
+   "youtube_video_id": "0LxfAQsT_ec",
+   "youtube_duration": 0,
+   "title": "A Global city in a Local world (with UN Secretary-General António Guterres)",
+   "date": "December 30, 2026",
+   "iso_date": "2026-12-30",
+   "type": "video",
+   "source": "youtube",
+   "reliability": "verified",
+   "text": "If one looks at the challenges that we face be it in relation to inequality, be it in relation to climate, be it in relation to the new impacts of artificial intelligence — the impacts of all these things are felt at [the] local level. And more and more, I feel that these for an organization like the UN, with the present situation, that we witness in relation to the geopolitical divisions and the incapacity of governments to come together on the most elementary things, that we more and more rely on local governments. And so, this is visit is also to pay tribute. Tribute to mayor... the Mayor of New York, to mayors around the world. It has been a pleasure to overlap with you, as you have served as the Secretary-General, and as I have begun my tenure as the mayor of our city. And I will say that we have long believed that this is the perfect home for an institution like the United Nations. And I think, as you've said it, the importance of multilateralism has never been felt more keenly than today. Especially in light of its absence in so much of of the world. And in a world like today, where companies know no border, and so many of the same challenges know no border, our conversations must also know no border.",
+   "word_count": 228,
+   "speakers": [],
+   "mayor_quotes": [],
+   "mayor_text": "If one looks at the challenges that we face be it in relation to inequality, be it in relation to climate, be it in relation to the new impacts of artificial intelligence — the impacts of all these things are felt at [the] local level. And more and more, I feel that these for an organization like the UN, with the present situation, that we witness in relation to the geopolitical divisions and the incapacity of governments to come together on the most elementary things, that we more and more rely on local governments. And so, this is visit is also to pay tribute. Tribute to mayor... the Mayor of New York, to mayors around the world. It has been a pleasure to overlap with you, as you have served as the Secretary-General, and as I have begun my tenure as the mayor of our city. And I will say that we have long believed that this is the perfect home for an institution like the United Nations. And I think, as you've said it, the importance of multilateralism has never been felt more keenly than today. Especially in light of its absence in so much of of the world. And in a world like today, where companies know no border, and so many of the same challenges know no border, our conversations must also know no border.",
+   "mayor_word_count": 228,
+   "has_mayor_quotes": false,
+   "caption_source": "manual",
+   "video_segments": [
+    {
+     "t": 0.17,
+     "text": "If one looks at the challenges that we face"
+    },
+    {
+     "t": 2.75,
+     "text": "be it in relation to inequality,"
+    },
+    {
+     "t": 5.21,
+     "text": "be it in relation to climate,"
+    },
+    {
+     "t": 6.84,
+     "text": "be it in relation to"
+    },
+    {
+     "t": 8.38,
+     "text": "the new impacts of artificial intelligence —"
+    },
+    {
+     "t": 10.72,
+     "text": "the impacts of all these things are felt at [the] local level."
+    },
+    {
+     "t": 14.1,
+     "text": "And more and more,"
+    },
+    {
+     "t": 15.27,
+     "text": "I feel that these for an organization like the UN,"
+    },
+    {
+     "t": 19.1,
+     "text": "with the present situation,"
+    },
+    {
+     "t": 20.98,
+     "text": "that we witness in relation to the geopolitical divisions"
+    },
+    {
+     "t": 24.82,
+     "text": "and the incapacity of governments"
+    },
+    {
+     "t": 26.65,
+     "text": "to come together on the most elementary things,"
+    },
+    {
+     "t": 29.78,
+     "text": "that we more and more rely on local governments."
+    },
+    {
+     "t": 33.53,
+     "text": "And so, this is visit is also to pay tribute."
+    },
+    {
+     "t": 36.33,
+     "text": "Tribute to mayor..."
+    },
+    {
+     "t": 37.58,
+     "text": "the Mayor of New York,"
+    },
+    {
+     "t": 38.91,
+     "text": "to mayors around the world."
+    },
+    {
+     "t": 40.41,
+     "text": "It has been a pleasure to overlap with you,"
+    },
+    {
+     "t": 44.88,
+     "text": "as you have served as the Secretary-General,"
+    },
+    {
+     "t": 47.09,
+     "text": "and as I have begun my tenure as the mayor of our city."
+    },
+    {
+     "t": 49.63,
+     "text": "And I will say that we have long believed"
+    },
+    {
+     "t": 54.05,
+     "text": "that this is the perfect home for"
+    },
+    {
+     "t": 56.26,
+     "text": "an institution like the United Nations."
+    },
+    {
+     "t": 58.1,
+     "text": "And I think, as you've said it,"
+    },
+    {
+     "t": 59.77,
+     "text": "the importance of multilateralism"
+    },
+    {
+     "t": 61.69,
+     "text": "has never been felt more keenly than today."
+    },
+    {
+     "t": 64.9,
+     "text": "Especially in light of its absence in so much of of the world."
+    },
+    {
+     "t": 69.61,
+     "text": "And in a world like today,"
+    },
+    {
+     "t": 71.36,
+     "text": "where companies know no border,"
+    },
+    {
+     "t": 73.16,
+     "text": "and so many of the same challenges know no border,"
+    },
+    {
+     "t": 76.03,
+     "text": "our conversations must also know no border."
+    }
+   ]
+  },
   {
    "link": "/site/dsny/news/26-057/taking-eyesores-off-streets-2026-dsny-removed-more-10-583-derelict-abandoned",
    "url": "https://www.nyc.gov/site/dsny/news/26-057/taking-eyesores-off-streets-2026-dsny-removed-more-10-583-derelict-abandoned",
@@ -559295,12 +559442,12 @@
     "date": "20260218"
    }
   ],
-  "last_ingest": "2026-12-29",
-  "captions_enabled": false,
+  "last_ingest": "2026-12-30",
+  "captions_enabled": true,
   "rate_limited": false,
   "listed_this_run": 15
  },
- "youtube_last_run": "2026-12-30T11:08:32Z",
+ "youtube_last_run": "2026-12-30T13:18:09Z",
  "external_last_run": "2026-12-30T11:01:50Z",
  "agencies_last_run": "2026-12-29T21:31:25Z",
  "agency_listing_skipped": [
