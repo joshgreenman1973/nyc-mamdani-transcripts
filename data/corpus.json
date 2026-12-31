@@ -2,11 +2,11 @@
  "generated_at": "2026-12-31T11:01:11Z",
  "from_date": "2026-01-01",
  "source": "https://www.nyc.gov/mayors-office/news/",
- "total": 1903,
+ "total": 1904,
  "type_counts": {
   "other": 576,
   "press_conference": 186,
-  "video": 212,
+  "video": 213,
   "agency_release": 531,
   "statement": 23,
   "executive_order": 186,
@@ -418,6 +418,289 @@
    "mayor_text": "",
    "mayor_word_count": 0,
    "has_mayor_quotes": false
+  },
+  {
+   "link": "/youtube/ef0CePzHLn0",
+   "url": "https://www.youtube.com/watch?v=ef0CePzHLn0",
+   "youtube_url": "https://www.youtube.com/watch?v=ef0CePzHLn0",
+   "youtube_video_id": "ef0CePzHLn0",
+   "youtube_duration": 0,
+   "title": "A Lot Can Change In One Year",
+   "date": "December 30, 2026",
+   "iso_date": "2026-12-30",
+   "type": "video",
+   "source": "youtube",
+   "reliability": "auto",
+   "text": "So, Ron Mamdani will be the next mayor of New York City. >> Mayor Mamdani made some big campaign promises. Now, he's got [music] to deliver. >> My fellow New Yorkers, today begins a new era. >> The next stop is City Hall. >> Day eight and announcing $1.2 billion in funding alongside the governor to make universal childcare a reality. The infamous Williamsburg Bridge off-ramp. This is something that we can do immediately, and so that's what we've done. We're in the middle of what could be the harshest winter stretch New York has ever [music] seen. But we've increased pay to 30 bucks an hour. Paving more than 220,000 potholes. We will hold rental rip-off hearings across all five boroughs. To secured a pied-à-terre tax, the first in New York's history. >> Mayor Mamdani announced the five land city-owned grocery stores. >> The largest city capital commitment to NYCHA in decades. When it comes to affordable housing, no plan of this scale has ever been imagined by a past mayor, let alone proposed. >> After 53 years, the Knicks are finally NBA champions once again. >> We are the first host city to secure a thousand affordable tickets to the World Cup. Our city's budget is fully balanced. The Independent Rent Guidelines Board [music] has frozen the rent. >> Here unveil a new fast bus action plan. >> Mayor Mamdani signed an [music] executive order aimed at cutting red tape for small businesses. Executive Order 11. >> We're announcing a new rule that bans subscription traps. >> New York City is offering parents a free night out. >> DoorDash will pay the largest settlement for food delivery workers ever secured in American municipal history. >> Si te encuentras con ICE, estos son tus derechos. >> Giving away 70,000 [music] free tickets to the Mets this season. Our administration is closing Rikers Island. I am disbanding the SRG. >> It's Mayor Mamdani reaching a deal that caps rides at $3.65. >> Announcing [music] his first signature education plan. >> New York City is on track for its safest year on record. [cheering] This fight, my friends, has only just begun.",
+   "word_count": 361,
+   "speakers": [],
+   "mayor_quotes": [],
+   "mayor_text": "So, Ron Mamdani will be the next mayor of New York City. >> Mayor Mamdani made some big campaign promises. Now, he's got [music] to deliver. >> My fellow New Yorkers, today begins a new era. >> The next stop is City Hall. >> Day eight and announcing $1.2 billion in funding alongside the governor to make universal childcare a reality. The infamous Williamsburg Bridge off-ramp. This is something that we can do immediately, and so that's what we've done. We're in the middle of what could be the harshest winter stretch New York has ever [music] seen. But we've increased pay to 30 bucks an hour. Paving more than 220,000 potholes. We will hold rental rip-off hearings across all five boroughs. To secured a pied-à-terre tax, the first in New York's history. >> Mayor Mamdani announced the five land city-owned grocery stores. >> The largest city capital commitment to NYCHA in decades. When it comes to affordable housing, no plan of this scale has ever been imagined by a past mayor, let alone proposed. >> After 53 years, the Knicks are finally NBA champions once again. >> We are the first host city to secure a thousand affordable tickets to the World Cup. Our city's budget is fully balanced. The Independent Rent Guidelines Board [music] has frozen the rent. >> Here unveil a new fast bus action plan. >> Mayor Mamdani signed an [music] executive order aimed at cutting red tape for small businesses. Executive Order 11. >> We're announcing a new rule that bans subscription traps. >> New York City is offering parents a free night out. >> DoorDash will pay the largest settlement for food delivery workers ever secured in American municipal history. >> Si te encuentras con ICE, estos son tus derechos. >> Giving away 70,000 [music] free tickets to the Mets this season. Our administration is closing Rikers Island. I am disbanding the SRG. >> It's Mayor Mamdani reaching a deal that caps rides at $3.65. >> Announcing [music] his first signature education plan. >> New York City is on track for its safest year on record. [cheering] This fight, my friends, has only just begun.",
+   "mayor_word_count": 361,
+   "has_mayor_quotes": false,
+   "caption_source": "auto",
+   "video_segments": [
+    {
+     "t": 0.08,
+     "text": "So, Ron Mamdani will be the next mayor"
+    },
+    {
+     "t": 2.76,
+     "text": "of New York City."
+    },
+    {
+     "t": 4.36,
+     "text": ">> Mayor Mamdani made some big campaign"
+    },
+    {
+     "t": 6.72,
+     "text": "promises. Now, he's got [music] to"
+    },
+    {
+     "t": 8.12,
+     "text": "deliver."
+    },
+    {
+     "t": 9.28,
+     "text": ">> My fellow New Yorkers, today begins a"
+    },
+    {
+     "t": 13.44,
+     "text": "new era."
+    },
+    {
+     "t": 14.5,
+     "text": ">> The next stop is City Hall."
+    },
+    {
+     "t": 16.28,
+     "text": ">> Day eight and announcing $1.2 billion in"
+    },
+    {
+     "t": 18.48,
+     "text": "funding alongside the governor to make"
+    },
+    {
+     "t": 20.12,
+     "text": "universal childcare a reality. The"
+    },
+    {
+     "t": 21.92,
+     "text": "infamous Williamsburg Bridge off-ramp."
+    },
+    {
+     "t": 23.96,
+     "text": "This is something that we can do"
+    },
+    {
+     "t": 24.72,
+     "text": "immediately, and so that's what we've"
+    },
+    {
+     "t": 25.84,
+     "text": "done. We're in the middle of what could"
+    },
+    {
+     "t": 27.08,
+     "text": "be the harshest winter stretch New York"
+    },
+    {
+     "t": 29.2,
+     "text": "has ever [music] seen. But we've"
+    },
+    {
+     "t": 30.28,
+     "text": "increased pay to 30 bucks an hour."
+    },
+    {
+     "t": 32.36,
+     "text": "Paving more than 220,000 potholes."
+    },
+    {
+     "t": 35.2,
+     "text": "We will hold rental rip-off hearings"
+    },
+    {
+     "t": 37.44,
+     "text": "across all five boroughs. To secured a"
+    },
+    {
+     "t": 39.64,
+     "text": "pied-à-terre tax, the first in New"
+    },
+    {
+     "t": 41.64,
+     "text": "York's history."
+    },
+    {
+     "t": 42.04,
+     "text": ">> Mayor Mamdani announced the five land"
+    },
+    {
+     "t": 44.44,
+     "text": "city-owned grocery stores."
+    },
+    {
+     "t": 46.12,
+     "text": ">> The largest city capital commitment to"
+    },
+    {
+     "t": 48.32,
+     "text": "NYCHA in decades. When it comes to"
+    },
+    {
+     "t": 50.2,
+     "text": "affordable housing, no plan of this"
+    },
+    {
+     "t": 52.32,
+     "text": "scale has ever been imagined by a past"
+    },
+    {
+     "t": 54.72,
+     "text": "mayor, let alone proposed."
+    },
+    {
+     "t": 56.36,
+     "text": ">> After 53 years, the Knicks are finally"
+    },
+    {
+     "t": 59.48,
+     "text": "NBA champions once again."
+    },
+    {
+     "t": 61.12,
+     "text": ">> We are the first host city to secure a"
+    },
+    {
+     "t": 63.6,
+     "text": "thousand affordable tickets to the World"
+    },
+    {
+     "t": 65.72,
+     "text": "Cup. Our city's budget is fully"
+    },
+    {
+     "t": 67.24,
+     "text": "balanced. The Independent Rent"
+    },
+    {
+     "t": 68.32,
+     "text": "Guidelines Board [music] has frozen the"
+    },
+    {
+     "t": 69.68,
+     "text": "rent."
+    },
+    {
+     "t": 70.08,
+     "text": ">> Here unveil a new fast bus action plan."
+    },
+    {
+     "t": 72.96,
+     "text": ">> Mayor Mamdani signed an [music]"
+    },
+    {
+     "t": 74.04,
+     "text": "executive order aimed at cutting red"
+    },
+    {
+     "t": 75.8,
+     "text": "tape for small businesses. Executive"
+    },
+    {
+     "t": 77.68,
+     "text": "Order 11."
+    },
+    {
+     "t": 78.56,
+     "text": ">> We're announcing a new rule that bans"
+    },
+    {
+     "t": 80.68,
+     "text": "subscription traps."
+    },
+    {
+     "t": 81.56,
+     "text": ">> New York City is offering parents a free"
+    },
+    {
+     "t": 83.68,
+     "text": "night out."
+    },
+    {
+     "t": 84.36,
+     "text": ">> DoorDash will pay the largest settlement"
+    },
+    {
+     "t": 86.88,
+     "text": "for food delivery workers ever secured"
+    },
+    {
+     "t": 89.2,
+     "text": "in American municipal history."
+    },
+    {
+     "t": 91.22,
+     "text": ">> Si te encuentras con ICE, estos son tus"
+    },
+    {
+     "t": 93.66,
+     "text": "derechos."
+    },
+    {
+     "t": 94.18,
+     "text": ">> Giving away 70,000 [music] free tickets"
+    },
+    {
+     "t": 96.34,
+     "text": "to the Mets this season. Our"
+    },
+    {
+     "t": 97.3,
+     "text": "administration is closing Rikers Island."
+    },
+    {
+     "t": 99.14,
+     "text": "I am disbanding the SRG."
+    },
+    {
+     "t": 100.74,
+     "text": ">> It's Mayor Mamdani reaching a deal that"
+    },
+    {
+     "t": 102.34,
+     "text": "caps rides at $3.65."
+    },
+    {
+     "t": 104.74,
+     "text": ">> Announcing [music] his first signature"
+    },
+    {
+     "t": 106.38,
+     "text": "education plan."
+    },
+    {
+     "t": 107.34,
+     "text": ">> New York City is on track for its safest"
+    },
+    {
+     "t": 109.7,
+     "text": "year on record."
+    },
+    {
+     "t": 111.35,
+     "text": "[cheering]"
+    },
+    {
+     "t": 112.66,
+     "text": "This fight, my friends, has only just"
+    },
+    {
+     "t": 115.54,
+     "text": "begun."
+    }
+   ]
   },
   {
    "link": "/site/dsny/news/26-057/taking-eyesores-off-streets-2026-dsny-removed-more-10-583-derelict-abandoned",
@@ -559678,12 +559961,12 @@
     "date": "20260218"
    }
   ],
-  "last_ingest": "2026-12-30",
-  "captions_enabled": false,
+  "last_ingest": "2026-12-31",
+  "captions_enabled": true,
   "rate_limited": false,
   "listed_this_run": 15
  },
- "youtube_last_run": "2026-12-31T11:08:15Z",
+ "youtube_last_run": "2026-12-31T13:17:57Z",
  "external_last_run": "2026-12-31T11:01:43Z",
  "agencies_last_run": "2026-12-31T11:08:09Z",
  "agency_listing_skipped": [
