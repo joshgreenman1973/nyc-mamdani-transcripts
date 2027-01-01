@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T20:01:13Z",
+ "generated_at": "2027-01-01T11:06:30Z",
  "from_date": "2026-01-01",
  "source": "https://www.nyc.gov/mayors-office/news/",
  "total": 1909,
@@ -18,10 +18,10 @@
  },
  "source_counts": {
   "nyc.gov": 1147,
-  "youtube": 213,
   "dsny": 57,
-  "hpd": 46,
   "doh": 71,
+  "youtube": 213,
+  "hpd": 46,
   "dcas": 42,
   "dot": 84,
   "dca": 89,
@@ -560053,8 +560053,8 @@
   "rate_limited": false,
   "listed_this_run": 15
  },
- "youtube_last_run": "2026-12-31T20:08:35Z",
- "external_last_run": "2026-12-31T20:01:45Z",
+ "youtube_last_run": "2027-01-01T11:13:59Z",
+ "external_last_run": "2027-01-01T11:07:01Z",
  "agencies_last_run": "2026-12-31T20:08:30Z",
  "agency_listing_skipped": [
   "https://www.nyc.gov/site/hpd/news/015-26",
