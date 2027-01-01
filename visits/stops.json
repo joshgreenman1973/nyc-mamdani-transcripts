@@ -2129,5 +2129,31 @@
 "outlet": "News 12 Brooklyn",
 "quote": "Mayor Zohran Mamdani joined families Saturday at the Brooklyn Children's Museum to kick off the first day of Kwanzaa"
 }
+},
+{
+"date": "2026-12-30",
+"min": 660,
+"title": "Joins Commissioner Tisch for a New Year’s Eve security briefing",
+"place": "1 Police Plaza",
+"address": "One Police Plaza, 2nd Floor Press Room, New York, NY 10038",
+"lon": -74.00171,
+"lat": 40.7122,
+"source": "adv",
+"url": "https://www.nyc.gov/mayors-office/news/2026/12/transcript--mayor-mamdani-briefs-new-yorkers-on-new-year-s-eve-s.html"
+},
+{
+"date": "2026-12-31",
+"min": 1439,
+"title": "Pushes the button to start the New Year’s Eve ball drop countdown",
+"place": "Times Square",
+"address": "1475 Broadway New York, NY 10036",
+"lon": -73.98656,
+"lat": 40.75617,
+"source": "adv",
+"web": {
+"url": "https://abc7ny.com/post/times-square-cleaned-new-years-eve-2027-ball-drop/20217435/",
+"outlet": "ABC7 New York",
+"quote": "Mayor Zohran Mamdani pushed the button to launch the iconic ball drop above One Times Square as crowds welcomed the new year."
+}
 }
 ]
