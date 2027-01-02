@@ -560048,12 +560048,12 @@
     "date": "20260218"
    }
   ],
-  "last_ingest": "2027-01-01",
-  "captions_enabled": false,
+  "last_ingest": "2027-01-02",
+  "captions_enabled": true,
   "rate_limited": false,
   "listed_this_run": 15
  },
- "youtube_last_run": "2027-01-02T11:07:59Z",
+ "youtube_last_run": "2027-01-02T15:49:07Z",
  "external_last_run": "2027-01-02T11:01:32Z",
  "agencies_last_run": "2026-12-31T20:08:30Z",
  "agency_listing_skipped": [
